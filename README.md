@@ -2,7 +2,13 @@
 
 **Live radio and podcasts from around the world.**
 
-👉 **[Open the RadioWave presentation](https://muse.ai/s/radiowave-xrk7sxnu3xpwxjxb/VaSUssDVoRrKr0rZ5DdYyWyEM52UUQEBRY4CBH6y_wo)**
+Developed by Andrei Cirstea
+
+## 🌐 Live Presentation & Demo
+
+Try RadioWave directly in your browser:
+
+👉 **[https://cirsteaandrei86-pixel.github.io/RadioWave/](https://cirsteaandrei86-pixel.github.io/RadioWave/)**
 
 ## What is RadioWave?
 
@@ -22,8 +28,4 @@ available in **11 languages**.
 
 RadioWave is currently in closed testing and is **coming soon to Google Play**.
 
-## Presentation
-
-See the app, try the live demo stations and explore the features here:
-
-**https://muse.ai/s/radiowave-xrk7sxnu3xpwxjxb/VaSUssDVoRrKr0rZ5DdYyWyEM52UUQEBRY4CBH6y_wo**
+Developed by Andrei Cirstea
