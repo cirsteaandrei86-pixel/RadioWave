@@ -29,6 +29,12 @@ RadioWave is a radio and podcast app with stations from **235 countries**, avail
 
 ## Status
 
-RadioWave is currently in closed testing and is **coming soon to Google Play**. There is no public download yet.
+RadioWave is currently in closed testing and is **coming soon to Google Play**.
+
+## A note from the developer
+
+This is my first app, so there may still be bugs. I built RadioWave step by step, testing it on my own phone and fixing what I found along the way. If you try it and something does not work as it should, please let me know — honest feedback helps me make it better. Thank you for your patience and for giving RadioWave a chance.
+
+— Andrei Cirstea
 
 Developed by Andrei Cirstea
