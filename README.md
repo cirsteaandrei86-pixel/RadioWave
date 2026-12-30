@@ -12,7 +12,7 @@ Live radio from around the world, podcasts, and a real SSB/HAM shortwave receive
 
 <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/03-podcasts.svg" width="260" alt="RadioWave podcasts"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/07-episodes.svg" width="260" alt="RadioWave podcast episodes"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/06-ssb.svg" width="260" alt="RadioWave SSB HAM">
 
-<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/08-ssb-usa.svg" width="260" alt="RadioWave SSB HAM USA receiver connected">
+<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/08-ssb-usa.svg" width="260" alt="RadioWave SSB HAM USA receiver connected"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/09-more.svg" width="260" alt="RadioWave More screen with Listen Together"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/10-listen-together.svg" width="260" alt="RadioWave Listen Together room with share code">
 
 
 ## Your radio, ready instantly
@@ -31,6 +31,12 @@ Browse and search shows, open episodes in one tap, download for offline listenin
 Slide the analogue scale and tune live shortwave receivers around the world. 11 bands, LSB / USB / AM with Auto mode, presets like Shannon and FT8, a 2.4 kHz / 500 Hz filter, day–night band activity dots and a real S-meter. If a receiver is full, RadioWave moves to the next good one automatically — the sound keeps going.
 
 **Watch it live:** [SSB/HAM recordings from Belgium and Czechia](https://cirsteaandrei86-pixel.github.io/RadioWave/#ssb-video)
+
+## Every function, one tap away
+The More screen keeps everything organized compactly — Podcasts, Radio map, Listen Together and SSB / HAM, plus Surprise me, Focus mode, Compare stations, Time Machine, Weather radio, Radio alarm, your library, Car mode and Settings. Create a Listen Together room and hear the same station in sync with friends.
+
+## Listen together, in sync
+Create a room and share the code — friends join in seconds and hear the same station, in sync with you. The host picks any station to start, everyone follows automatically, and the room can be ended at any time.
 
 ## Everything inside
 - <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — stations from 235 countries, country/genre/language filters, exact genre results
@@ -51,5 +57,5 @@ Slide the analogue scale and tune live shortwave receivers around the world. 11 
 - <img src="img/icons/bell.svg" width="22" height="22" alt=""> **Background playback** — notification, lock-screen and Bluetooth controls in sync
 
 ---
-**RadioWave** · Version 1.2.46 · Android
+**RadioWave** · Version 1.2.52 · Android
 Developed by Andrei Cirstea
