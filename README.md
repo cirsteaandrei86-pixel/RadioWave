@@ -30,6 +30,8 @@ Browse and search shows, open episodes in one tap, download for offline listenin
 ## Real SSB / HAM shortwave
 Slide the analogue scale and tune live shortwave receivers around the world. 11 bands, LSB / USB / AM with Auto mode, presets like Shannon and FT8, a 2.4 kHz / 500 Hz filter, day–night band activity dots and a real S-meter. If a receiver is full, RadioWave moves to the next good one automatically — the sound keeps going.
 
+**Watch it live:** [SSB/HAM recordings from Belgium and Czechia](https://cirsteaandrei86-pixel.github.io/RadioWave/#ssb-video)
+
 ## Everything inside
 - <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — stations from 235 countries, country/genre/language filters, exact genre results
 - <img src="img/icons/search.svg" width="22" height="22" alt=""> **Instant search** — results while you type: stations, podcasts, countries
