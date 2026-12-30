@@ -38,11 +38,18 @@ The More screen keeps everything organized compactly — Podcasts, Radio map, Li
 ## Listen together, in sync
 Create a room and share the code — friends join in seconds and hear the same station, in sync with you. The host picks any station to start, everyone follows automatically, and the room can be ended at any time.
 
+## DX Spots, live
+
+See amateur stations reported on air right now. Tap a spot and RadioWave tunes the SSB receiver to that exact frequency and mode, switches to that country's receiver — or the nearest one — and starts the sound automatically.
+
+<img src="img/11-dx-spots.svg" width="360" alt="RadioWave DX Spots live list">
+
 ## Everything inside
 - <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — stations from 235 countries, country/genre/language filters, exact genre results
 - <img src="img/icons/search.svg" width="22" height="22" alt=""> **Instant search** — results while you type: stations, podcasts, countries
 - <img src="img/icons/podcast.svg" width="22" height="22" alt=""> **Podcasts** — search, episodes, downloads, new-episode notifications
 - <img src="img/icons/radio.svg" width="22" height="22" alt=""> **SSB / HAM** — live KiwiSDR receivers, analogue scale, presets, filter, Auto LSB/USB, real S-meter
+- <img src="img/icons/radar.svg" width="22" height="22" alt=""> **DX Spots live** — who is on air right now, tap a spot to tune, receiver follows the spot country or nearest, sound starts automatically
 - <img src="img/icons/map.svg" width="22" height="22" alt=""> **Explorer map** — tap a country, hear its radio
 - <img src="img/icons/weather.svg" width="22" height="22" alt=""> **Weather radio** — live weather for your city or any city, matched with music
 - <img src="img/icons/people.svg" width="22" height="22" alt=""> **Listen Together** — same station, in sync, with friends
@@ -57,5 +64,5 @@ Create a room and share the code — friends join in seconds and hear the same s
 - <img src="img/icons/bell.svg" width="22" height="22" alt=""> **Background playback** — notification, lock-screen and Bluetooth controls in sync
 
 ---
-**RadioWave** · Version 1.2.52 · Android
+**RadioWave** · Version 1.2.55 · Android
 Developed by Andrei Cirstea
