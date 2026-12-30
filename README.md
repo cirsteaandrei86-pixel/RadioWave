@@ -4,9 +4,9 @@ Live radio from around the world, podcasts, and a real SSB/HAM shortwave receive
 
 **235 countries · Live radio & podcasts · SSB/HAM · 11 languages · Android**
 
-🌐 **Live presentation:** [https://cirsteaandrei86-pixel.github.io/RadioWave/](https://cirsteaandrei86-pixel.github.io/RadioWave/)
+<img src="img/icons/language.svg" width="22" height="22" alt=""> **Live presentation:** [https://cirsteaandrei86-pixel.github.io/RadioWave/](https://cirsteaandrei86-pixel.github.io/RadioWave/)
 
-## 📸 Screenshots
+## Screenshots
 
 <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/01-home.svg" width="260" alt="RadioWave home"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/05-player.svg" width="260" alt="RadioWave player"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/04-explorer.svg" width="260" alt="RadioWave Explorer map">
 
@@ -31,22 +31,22 @@ Browse and search shows, open episodes in one tap, download for offline listenin
 Slide the analogue scale and tune live shortwave receivers around the world. 11 bands, LSB / USB / AM with Auto mode, presets like Shannon and FT8, a 2.4 kHz / 500 Hz filter, day–night band activity dots and a real S-meter. If a receiver is full, RadioWave moves to the next good one automatically — the sound keeps going.
 
 ## Everything inside
-- 🌍 **Global catalog** — stations from 235 countries, country/genre/language filters, exact genre results
-- ⚡ **Instant search** — results while you type: stations, podcasts, countries
-- 🎧 **Podcasts** — search, episodes, downloads, new-episode notifications
-- 📻 **SSB / HAM** — live KiwiSDR receivers, analogue scale, presets, filter, Auto LSB/USB, real S-meter
-- 🗺️ **Explorer map** — tap a country, hear its radio
-- 🌦️ **Weather radio** — live weather for your city or any city, matched with music
-- 👥 **Listen Together** — same station, in sync, with friends
-- 🎵 **Song Radar** — alerts when your artist plays on the radio
-- 🚗 **Car mode & Android Auto** — big, simple driving controls
-- ⏰ **Radio alarm & sleep timer**
-- 🔴 **Recording** — keep live radio in your library
-- ⭐ **Favourites that sync** with your Google account
-- 🕰️ **Time Machine & Compare**
-- 🎨 **Themes, light & dark**
-- 🌐 **11 languages**, English by default
-- 🔔 **Background playback** — notification, lock-screen and Bluetooth controls in sync
+- <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — stations from 235 countries, country/genre/language filters, exact genre results
+- <img src="img/icons/search.svg" width="22" height="22" alt=""> **Instant search** — results while you type: stations, podcasts, countries
+- <img src="img/icons/podcast.svg" width="22" height="22" alt=""> **Podcasts** — search, episodes, downloads, new-episode notifications
+- <img src="img/icons/radio.svg" width="22" height="22" alt=""> **SSB / HAM** — live KiwiSDR receivers, analogue scale, presets, filter, Auto LSB/USB, real S-meter
+- <img src="img/icons/map.svg" width="22" height="22" alt=""> **Explorer map** — tap a country, hear its radio
+- <img src="img/icons/weather.svg" width="22" height="22" alt=""> **Weather radio** — live weather for your city or any city, matched with music
+- <img src="img/icons/people.svg" width="22" height="22" alt=""> **Listen Together** — same station, in sync, with friends
+- <img src="img/icons/radar.svg" width="22" height="22" alt=""> **Song Radar** — alerts when your artist plays on the radio
+- <img src="img/icons/car.svg" width="22" height="22" alt=""> **Car mode & Android Auto** — big, simple driving controls
+- <img src="img/icons/alarm.svg" width="22" height="22" alt=""> **Radio alarm & sleep timer**
+- <img src="img/icons/record.svg" width="22" height="22" alt=""> **Recording** — keep live radio in your library
+- <img src="img/icons/star.svg" width="22" height="22" alt=""> **Favourites that sync** with your Google account
+- <img src="img/icons/history.svg" width="22" height="22" alt=""> **Time Machine & Compare**
+- <img src="img/icons/themes.svg" width="22" height="22" alt=""> **Themes, light & dark**
+- <img src="img/icons/language.svg" width="22" height="22" alt=""> **11 languages**, English by default
+- <img src="img/icons/bell.svg" width="22" height="22" alt=""> **Background playback** — notification, lock-screen and Bluetooth controls in sync
 
 ---
 **RadioWave** · Version 1.2.46 · Android
