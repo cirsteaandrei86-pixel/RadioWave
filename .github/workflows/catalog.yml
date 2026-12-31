@@ -1,0 +1,43 @@
+name: Update station catalog
+
+# Rebuilds catalog.json (cleaned + deduped Radio Browser stations) on a
+# fixed schedule, so the app always downloads a fresh catalog without
+# needing a Google Play update. Free on this public repository.
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "scripts/build-catalog.py"
+      - ".github/workflows/catalog.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build cleaned catalog
+        run: python3 scripts/build-catalog.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- catalog.json; then
+            echo "catalog unchanged"
+            exit 0
+          fi
+          git config user.name "RadioWave catalog"
+          git config user.email "actions@github.com"
+          git add catalog.json
+          git commit -m "Update station catalog (cleaned, deduped)"
+          git push
