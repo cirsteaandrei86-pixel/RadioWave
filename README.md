@@ -30,7 +30,6 @@ Browse and search shows, open episodes in one tap, download for offline listenin
 ## Real SSB / HAM shortwave
 Slide the precise analogue scale and tune live shortwave receivers around the world, in a new balanced full-screen layout with the status bar hidden. 11 bands, LSB / USB / AM with Auto mode, fine tuning in exact 0.01 steps like a real rig, a one-tap Presets button (Shannon, FT8 and more — tap again to return), a 2.4 kHz / 500 Hz filter, band conditions with a live UTC clock, day–night band activity dots and a real S-meter. Log what you hear in the listening journal — frequency, mode, receiver, UTC and signal are filled in automatically. If a receiver is full, RadioWave moves to the next good one automatically — the sound keeps going.
 
-**Watch it live:** [SSB/HAM recordings from Belgium and Czechia](https://cirsteaandrei86-pixel.github.io/RadioWave/#ssb-video)
 
 ## Every function, one tap away
 The More screen keeps everything organized compactly — Podcasts, Radio map, Listen Together and SSB / HAM, plus Surprise me, Focus mode, Compare stations, Time Machine, Weather radio, Radio alarm, your library, Car mode and Settings. Create a Listen Together room and hear the same station in sync with friends.
