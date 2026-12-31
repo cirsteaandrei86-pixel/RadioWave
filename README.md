@@ -68,5 +68,7 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 - <img src="img/icons/bell.svg" width="22" height="22" alt=""> **Background playback** — notification, lock-screen and Bluetooth controls in sync
 
 ---
-**RadioWave** · Version 1.2.72 · Android
+**RadioWave** · Version 1.2.87 · Android
 Developed by Andrei Cirstea
+
+New in 1.2.87: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
