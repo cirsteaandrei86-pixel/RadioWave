@@ -8,7 +8,7 @@ Live radio from around the world, podcasts, and a real SSB/HAM shortwave receive
 
 ## Screenshots
 
-<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/01-home.svg" width="260" alt="RadioWave home"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/05-player.svg" width="260" alt="RadioWave player"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/04-explorer.svg" width="260" alt="RadioWave Explorer map">
+<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/01-home.svg" width="260" alt="RadioWave home"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/05-player.svg" width="260" alt="RadioWave player"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/15-explorer-map-detailed-v2.svg" width="260" alt="RadioWave Explorer map">
 
 <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/03-podcasts.svg" width="260" alt="RadioWave podcasts"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/07-episodes.svg" width="260" alt="RadioWave podcast episodes"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/06-ssb.svg" width="260" alt="RadioWave SSB HAM">
 
