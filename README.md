@@ -64,7 +64,7 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 - <img src="img/icons/star.svg" width="22" height="22" alt=""> **Favourites that sync** with your Google account
 - <img src="img/icons/history.svg" width="22" height="22" alt=""> **Time Machine & Compare** — exact-genre Compare with “Other stations”, works offline with backup stations
 - <img src="img/icons/themes.svg" width="22" height="22" alt=""> **Themes, Classic & Black** — and the Explorer map follows the theme
-- <img src="img/icons/language.svg" width="22" height="22" alt=""> **11 languages**, English by default
+- <img src="img/icons/language.svg" width="22" height="22" alt=""> **11 languages** — your language everywhere in the app
 - <img src="img/icons/bell.svg" width="22" height="22" alt=""> **Background playback** — notification, lock-screen and Bluetooth controls in sync
 
 ---
