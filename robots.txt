@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cirsteaandrei86-pixel.github.io/RadioWave/sitemap.xml
