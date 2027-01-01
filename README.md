@@ -12,7 +12,7 @@ Live radio and podcasts from 237 countries, Weather Radio, Android Auto, and a r
 
 <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/03-podcasts.svg" width="260" alt="RadioWave podcasts"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/07-episodes.svg" width="260" alt="RadioWave podcast episodes"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/06-ssb.svg" width="260" alt="RadioWave SSB HAM">
 
-<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/08-ssb-usa.svg" width="260" alt="RadioWave SSB connected with band conditions and UTC clock"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/12-ssb-journal.svg" width="260" alt="RadioWave SSB listening journal"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/13-ssb-presets.svg" width="260" alt="RadioWave SSB presets"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/14-compare.svg" width="260" alt="RadioWave Compare stations"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/09-more.svg" width="260" alt="RadioWave More screen with Listen Together"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/10-listen-together.svg" width="260" alt="RadioWave Listen Together room with share code">
+<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/08-ssb-usa.svg" width="260" alt="RadioWave SSB connected with band conditions and UTC clock"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/12-ssb-journal.svg" width="260" alt="RadioWave SSB listening journal"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/13-ssb-presets.svg" width="260" alt="RadioWave SSB presets"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/14-compare.svg" width="260" alt="RadioWave Compare stations"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/16-live-sports.svg" width="260" alt="RadioWave Live sports football scores with team crests and sport, country and league filters"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/17-live-sports-tennis.svg" width="260" alt="RadioWave Live sports tennis ATP matches"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/18-live-sports-f1.svg" width="260" alt="RadioWave Live sports Formula 1 Grand Prix"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/19-live-sports-hockey.svg" width="260" alt="RadioWave Live sports hockey NHL scores with team crests"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/09-more.svg" width="260" alt="RadioWave More screen with Live sports, Podcasts, Radio map, Listen Together and SSB HAM"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/10-listen-together.svg" width="260" alt="RadioWave Listen Together room with share code">
 
 
 ## Your radio, ready instantly
@@ -32,7 +32,7 @@ Slide the precise analogue scale and tune live shortwave receivers around the wo
 
 
 ## Every function, one tap away
-The More screen keeps everything organized compactly — Podcasts, Radio map, Listen Together and SSB / HAM, plus Surprise me, Focus mode, Compare stations, Time Machine, Weather radio, Radio alarm, your library, Car mode and Settings. Create a Listen Together room and hear the same station in sync with friends.
+The More screen keeps everything organized compactly — Podcasts, Radio map, Listen Together, SSB / HAM and Live sports, plus Surprise me, Focus mode, Compare stations, Time Machine, Weather radio, Radio alarm, your library, Car mode and Settings. Create a Listen Together room and hear the same station in sync with friends.
 
 ## Streams that recover by themselves
 
@@ -55,6 +55,7 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 
 ## Everything inside
 - <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — our own verified catalog of 22,630 stations from 237 countries, 17,437 with real logos (animated logos move), refreshed automatically from the server, country/genre/language filters, exact genre results
+- **Live sports** — live scores with team crests: football from many countries, basketball, tennis, Formula 1 and hockey; choose sport, country and league, scores refresh every minute
 - **Automatic sync** — catalog, station logos, podcasts, weather and SSB information refresh by themselves in the background; new stations and logos arrive without waiting for an app update
 - <img src="img/icons/search.svg" width="22" height="22" alt=""> **Instant search** — results while you type: stations, podcasts, countries
 - <img src="img/icons/podcast.svg" width="22" height="22" alt=""> **Podcasts** — search, episodes, downloads, new-episode notifications
