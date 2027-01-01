@@ -38,7 +38,7 @@ The More screen keeps everything organized compactly — Podcasts, Radio map, Li
 
 If a station stream fails, RadioWave automatically tries the other stream addresses for the same station — including alternate playlist entries — so listening continues without hunting for another station.
 
-SSB audio is gentler too: less metallic noise reduction and slow AGC with a soft limiter, so fading shortwave voices stay easier to listen to.
+SSB audio is gentler too: noise reduction that lowers hiss without amplifying it, and AGC with a soft limiter, so fading shortwave voices stay easier to listen to.
 
 ## Listen together, in sync
 Create a room and share the code — friends join in seconds and hear the same station, in sync with you. The host picks any station to start, everyone follows automatically, and the room can be ended at any time.
@@ -65,13 +65,13 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 - <img src="img/icons/radar.svg" width="22" height="22" alt=""> **Song Radar** — alerts when your artist plays on the radio
 - **Multi-URL failover** — if a stream fails, the other addresses for the same station are tried automatically
 - **Podcast queue** — add episodes to Up next and they play one after another automatically; Up next also appears in Android Auto
-- **Gentler SSB audio** — less metallic NR, slow AGC and a soft limiter for fading signals
-- <img src="img/icons/car.svg" width="22" height="22" alt=""> **Car mode & Android Auto** — compact, simple driving controls that follow the Classic or Black theme
+- **SSB NR & AGC** — hiss-reducing NR (no broadband makeup, expander between words), AGC and a soft limiter for fading signals
+- <img src="img/icons/car.svg" width="22" height="22" alt=""> **Car mode & Android Auto** — simple driving controls with softly rounded corners that follow your theme
 - <img src="img/icons/alarm.svg" width="22" height="22" alt=""> **Radio alarm & sleep timer**
 - <img src="img/icons/record.svg" width="22" height="22" alt=""> **Recording** — keep live radio in your library
 - <img src="img/icons/star.svg" width="22" height="22" alt=""> **Favourites that sync** with your Google account
 - <img src="img/icons/history.svg" width="22" height="22" alt=""> **Time Machine & Compare** — exact-genre Compare with “Other stations”, works offline with backup stations
-- <img src="img/icons/themes.svg" width="22" height="22" alt=""> **Themes, Classic & Black** — and the Explorer map follows the theme
+- <img src="img/icons/themes.svg" width="22" height="22" alt=""> **Themes — Classic & Black** — and the Explorer map follows the theme
 - <img src="img/icons/language.svg" width="22" height="22" alt=""> **11 languages** — your language everywhere in the app
 - <img src="img/icons/bell.svg" width="22" height="22" alt=""> **Background playback** — notification, lock-screen and Bluetooth controls in sync
 
@@ -79,4 +79,8 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 **RadioWave** · Version 1.2.102 · Android
 Developed by Andrei Cirstea
 
-Latest improvements: Up next in Android Auto and compact theme-following Car Mode (Favorites / Up next / Recent); podcast Up next queue; multi-URL stream failover; gentler SSB noise reduction with slow AGC and a soft limiter. New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
+Latest improvements: clear floating Back button in genre-filtered catalog lists; familiar Car Mode with softly rounded corners, Classic and Black themes, faster station logo loading everywhere including the Explorer map, foreground resync and smoother SSB NR/AGC, and Up next in Android Auto; podcast Up next queue; multi-URL stream failover; SSB noise reduction that cuts hiss without amplifying it, AGC and a soft limiter. New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
+
+## Share your opinion
+
+RadioWave is currently in closed testing on Google Play, so it is not publicly launched yet. What do you think of the current screens and the SSB voice listening? Which improvements would you like to see next? Your honest opinion helps shape the next version.
