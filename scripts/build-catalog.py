@@ -296,6 +296,13 @@ def main():
         per_country[cc] = per_country.get(cc, 0) + 1
         kept.append(r)
     stations = [compact(r) for r in kept]
+    # Andrei 2027-01-01: hide stations without a logo. Every kept
+    # station must carry artwork (real logo or generated wordmark
+    # from logo-cache); logo-less entries are dropped from the
+    # catalog so they never show initials in the app.
+    before = len(stations)
+    stations = [s for s in stations if s.get("f")]
+    print(f"hid {before - len(stations)} stations without logo")
     payload = {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "Radio Browser (hidebroken), cleaned + deduped by RadioWave",

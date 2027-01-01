@@ -1,6 +1,6 @@
 {
-  "version": 25,
-  "updatedAt": "2027-01-01T18:10:00+01:00",
+  "version": 26,
+  "updatedAt": "2027-01-01T18:32:00+01:00",
   "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
   "logoOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
@@ -263,14 +263,15 @@
   },
   "flags": {
     "autoLogoSync": true,
-    "remoteCatalog": true
+    "remoteCatalog": true,
+    "hideWithoutLogo": true
   },
   "theme": {
     "brand": ""
   },
   "minSupportedVersion": 0,
   "updateMessage": "",
-  "versiune_config": 25,
+  "versiune_config": 26,
   "module_active": {
     "ssb": true,
     "listen_together": true,
@@ -282,8 +283,8 @@
   "ssb_receivers": [],
   "podcasts_catalog": [],
   "meta": {
-    "version": 25,
-    "updatedAt": "2027-01-01T18:10:00+01:00"
+    "version": 26,
+    "updatedAt": "2027-01-01T18:32:00+01:00"
   },
   "features": {
     "ssb": true,
