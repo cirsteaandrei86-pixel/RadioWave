@@ -10,7 +10,8 @@ Cleaning mirrors the app's own v219 rules:
 - display name cleaned ("ORF Hitradio Ö3 | HQ" -> "Hitradio Ö3")
 - quality/broadcaster variants merged into ONE entry, keeping the best
   stream (bitrate/HQ/https/clicks/votes), logo and homepage of the group,
-  with the runner-up stream kept as altUrl fallback
+  with every runner-up stream kept as multi-URL failover candidates
+  ("a" = first alternate for older app versions, "e" = all alternates)
 - distinct stations stay distinct (Kiss FM RO != Kiss FM DE)
 
 Output is compact (short keys) and capped per country so the file stays
@@ -18,6 +19,7 @@ small enough for phones; the app falls back to the live Radio Browser
 mirrors for anything not in this file.
 """
 import json
+import os
 import math
 import re
 import sys
@@ -122,6 +124,47 @@ def variant_score(r):
     return sc
 
 
+GENERIC_NAME = {
+    "radio", "fm", "am", "tv", "hit", "hits", "top", "pop", "rock",
+    "dance", "news", "sport", "sports", "classic", "gold", "oldies",
+    "jazz", "blues", "country", "latin", "latino", "international",
+    "national", "regional", "local", "city", "music", "musica", "the",
+    "live", "stream", "online", "web", "digital", "plus", "energy",
+    "kiss", "magic", "life", "star", "stars", "sun", "sunny", "one",
+    "two", "love", "heart", "virgin", "europa", "europe", "antena",
+    "antenna", "capital", "party", "club", "mix", "best", "power",
+    "fresh", "hot", "cool", "big", "mega", "super", "extra", "main",
+    "first", "voice", "sound", "wave", "waves", "beat", "beats",
+    "groove", "disco", "funk", "soul", "urban", "adult", "easy",
+    "light", "soft", "smooth", "chill", "relax", "happy", "good",
+    "feel", "real", "true", "pure", "free", "open", "new", "nova",
+}
+
+
+def same_variant(a, b, key):
+    """v225 Zucca Radio GR/CY: same station, two country rows."""
+    cc_a = (a.get("countrycode") or "").strip().upper()
+    cc_b = (b.get("countrycode") or "").strip().upper()
+    if not cc_a or not cc_b or cc_a == cc_b:
+        return True
+    for field in ("homepage", "url_resolved", "favicon"):
+        h = host(a.get(field))
+        if h and h == host(b.get(field)):
+            return True
+    if not (a.get("homepage") or "").strip() or not (b.get("homepage") or "").strip():
+        return any(len(t) >= 4 and t not in GENERIC_NAME for t in key.split(" "))
+    return False
+
+
+def collect_alts(dst, src):
+    """v229: keep EVERY variant stream as a failover candidate."""
+    alts = dst.setdefault("_alts", [])
+    for u in [src.get("url_resolved"), src.get("url")] + list(src.get("_alts") or []):
+        u = (u or "").strip()
+        if u and u != (dst.get("url_resolved") or "").strip() and u not in alts and len(alts) < 6:
+            alts.append(u)
+
+
 def dedupe(rows):
     groups, by_key, seen_uuid, seen_url = [], {}, set(), {}
     for r in rows:
@@ -138,13 +181,13 @@ def dedupe(rows):
         if group is None and len(key) > 1:
             for cand in by_key.get(key, []):
                 a = cand["best"]
-                cc_a = (a.get("countrycode") or "").strip().upper()
-                cc_b = (r.get("countrycode") or "").strip().upper()
-                same_host = host(a.get("homepage")) and host(a.get("homepage")) == host(r.get("homepage"))
-                if not cc_a or not cc_b or cc_a == cc_b or same_host:
+                if same_variant(a, r, key):
                     group = cand
                     break
         if group is None:
+            r = dict(r)
+            r["_alts"] = []
+            collect_alts(r, r)
             group = {"best": r, "pos": len(groups)}
             groups.append(group)
             if len(key) > 1:
@@ -153,23 +196,37 @@ def dedupe(rows):
             cur = group["best"]
             if variant_score(r) > variant_score(cur):
                 merged = dict(r)
+                merged["_alts"] = []
                 if not (merged.get("favicon") or "").strip() and (cur.get("favicon") or "").strip():
                     merged["favicon"] = cur["favicon"]
                 if not (merged.get("homepage") or "").strip() and (cur.get("homepage") or "").strip():
                     merged["homepage"] = cur["homepage"]
-                if cur.get("url_resolved") and cur["url_resolved"] != merged.get("url_resolved"):
-                    merged["_alt"] = cur["url_resolved"]
+                collect_alts(merged, cur)
+                collect_alts(merged, r)
                 group["best"] = merged
             else:
                 if not (cur.get("favicon") or "").strip() and (r.get("favicon") or "").strip():
                     cur["favicon"] = r["favicon"]
                 if not (cur.get("homepage") or "").strip() and (r.get("homepage") or "").strip():
                     cur["homepage"] = r["homepage"]
-                if not cur.get("_alt") and url and url != cur.get("url_resolved"):
-                    cur["_alt"] = url
+                collect_alts(cur, r)
         if url_key:
             seen_url[url_key] = group
     return [g["best"] for g in groups]
+
+
+LOGO_CACHE = {}
+try:
+    with open(os.path.join(os.path.dirname(__file__), "..", "logo-cache.json"),
+              encoding="utf-8") as fh:
+        LOGO_CACHE = json.load(fh)
+except Exception:
+    LOGO_CACHE = {}
+
+
+def usable_logo(url):
+    u = (url or "").strip()
+    return bool(u) and "ui-avatars.com" not in u and "googleusercontent.com" not in u
 
 
 def compact(r):
@@ -182,9 +239,14 @@ def compact(r):
         "k": r.get("clickcount") or 0,
         "v": r.get("votes") or 0,
     }
-    alt = (r.get("_alt") or r.get("url") or "").strip()
-    if alt and alt != out["u"]:
-        out["a"] = alt
+    alts = [u for u in (r.get("_alts") or []) if u and u != out["u"]][:6]
+    if not alts:
+        alt = (r.get("url") or "").strip()
+        if alt and alt != out["u"]:
+            alts = [alt]
+    if alts:
+        out["a"] = alts[0]  # older app versions: single alternate
+        out["e"] = alts     # v229+: every alternate, failover order
     if tags:
         out["t"] = tags
     if r.get("bitrate"):
@@ -193,8 +255,11 @@ def compact(r):
         out["h"] = 1
     if (r.get("codec") or "").strip():
         out["x"] = r["codec"].strip()
-    if (r.get("favicon") or "").strip():
-        out["f"] = r["favicon"].strip()
+    fav = (r.get("favicon") or "").strip()
+    if not usable_logo(fav):
+        fav = (LOGO_CACHE.get(r["stationuuid"]) or "").strip()
+    if fav:
+        out["f"] = fav
     if (r.get("homepage") or "").strip():
         out["p"] = r["homepage"].strip()
     if (r.get("language") or "").strip():
