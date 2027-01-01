@@ -229,6 +229,17 @@ def usable_logo(url):
     return bool(u) and "ui-avatars.com" not in u and "googleusercontent.com" not in u
 
 
+def weak_logo(url):
+    """Tiny/generic favicons the app rejects (initials shown instead):
+    .ico files and favicon-service URLs. A verified logo-cache entry
+    (real image >=64px) must win over these."""
+    u = (url or "").strip().lower()
+    return (not u or u.split("?")[0].endswith(".ico")
+            or "google.com/s2/favicons" in u
+            or "icons.duckduckgo.com" in u
+            or "ui-avatars.com" in u)
+
+
 def compact(r):
     tags = [t.strip().lower() for t in (r.get("tags") or "").split(",") if t.strip()][:6]
     out = {
@@ -256,8 +267,9 @@ def compact(r):
     if (r.get("codec") or "").strip():
         out["x"] = r["codec"].strip()
     fav = (r.get("favicon") or "").strip()
-    if not usable_logo(fav):
-        fav = (LOGO_CACHE.get(r["stationuuid"]) or "").strip()
+    cached = (LOGO_CACHE.get(r["stationuuid"]) or "").strip()
+    if cached and (not usable_logo(fav) or weak_logo(fav)):
+        fav = cached
     if fav:
         out["f"] = fav
     if (r.get("homepage") or "").strip():

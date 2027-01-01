@@ -1,6 +1,6 @@
 {
-  "version": 24,
-  "updatedAt": "2027-01-01T17:16:00+01:00",
+  "version": 25,
+  "updatedAt": "2027-01-01T18:10:00+01:00",
   "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
   "logoOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
@@ -38,7 +38,33 @@
     "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
     "akademickie radio luz|PL": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
     "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png",
-    "4ever49radio|NL": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+    "4ever49radio|NL": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png",
+    "rb-961b7325-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg",
+    ".977 80s|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg",
+    "rb-961d5c4e-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg",
+    ".977 hitz|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg",
+    "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__trance__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__techno__ by rautemusik.fm|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__lounge__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-961dbb40-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg",
+    ".977 the mix|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg",
+    "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__club__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__house__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__90s__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-e73254fa-6601-4cef-8b62-4aec024634bb": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__goldies__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "__80s__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+    "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg",
+    ".quran radio|AE": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg",
+    "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg",
+    ".beautiful recitation|BH": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
   },
   "stationOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
@@ -148,15 +174,92 @@
     },
     "4ever49radio|NL": {
       "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+    },
+    "rb-961b7325-0601-11e8-ae97-52543be04c81": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+    },
+    ".977 80s|US": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+    },
+    "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+    },
+    ".977 hitz|US": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+    },
+    "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__trance__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__techno__ by rautemusik.fm|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__lounge__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+    },
+    ".977 the mix|US": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+    },
+    "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__club__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__house__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__90s__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-e73254fa-6601-4cef-8b62-4aec024634bb": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__goldies__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__80s__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+    },
+    ".quran radio|AE": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+    },
+    "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+    },
+    ".beautiful recitation|BH": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
     }
   },
   "podcasts": [],
   "ssbReceivers": [],
   "weatherCities": [],
   "sync": {
-    "configHours": 1,
-    "catalogHours": 1,
-    "logoDays": 7
+    "configMinutes": 5,
+    "catalogHours": 1
   },
   "flags": {
     "autoLogoSync": true,
@@ -167,7 +270,7 @@
   },
   "minSupportedVersion": 0,
   "updateMessage": "",
-  "versiune_config": 24,
+  "versiune_config": 25,
   "module_active": {
     "ssb": true,
     "listen_together": true,
@@ -179,8 +282,8 @@
   "ssb_receivers": [],
   "podcasts_catalog": [],
   "meta": {
-    "version": 24,
-    "updatedAt": "2027-01-01T17:16:00+01:00"
+    "version": 25,
+    "updatedAt": "2027-01-01T18:10:00+01:00"
   },
   "features": {
     "ssb": true,
@@ -302,10 +405,103 @@
     },
     "4ever49radio|NL": {
       "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+    },
+    "rb-961b7325-0601-11e8-ae97-52543be04c81": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+    },
+    ".977 80s|US": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+    },
+    "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+    },
+    ".977 hitz|US": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+    },
+    "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__trance__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__techno__ by rautemusik.fm|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__lounge__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+    },
+    ".977 the mix|US": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+    },
+    "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__club__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__house__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__90s__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-e73254fa-6601-4cef-8b62-4aec024634bb": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__goldies__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "__80s__ by rautemusik (rm.fm)|DE": {
+      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+    },
+    "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+    },
+    ".quran radio|AE": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+    },
+    "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+    },
+    ".beautiful recitation|BH": {
+      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
     }
   },
   "time_machine": {},
   "ssb": {
     "receivers": []
+  },
+  "sports": {
+    "refreshMinutes": 1,
+    "sources": [
+      "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/euroleague/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard",
+      "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard"
+    ]
   }
 }
