@@ -1,9 +1,155 @@
 {
-  "version": 21,
-  "updatedAt": "2027-01-01T15:30:00+01:00",
+  "version": 22,
+  "updatedAt": "2027-01-01T16:56:00+01:00",
   "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
-  "logoOverrides": {},
-  "stationOverrides": {},
+  "logoOverrides": {
+    "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
+    "asiafm 亞洲電台|TW": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
+    "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif",
+    "megaton cafe radio|US": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif",
+    "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": "https://pic.qtfm.cn/2024/0524/20240524014731.gif",
+    "cbs 파워라디오 [music fm]|KR": "https://pic.qtfm.cn/2024/0524/20240524014731.gif",
+    "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif",
+    "radio din raat 93.6 fm|BD": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif",
+    "rb-e312b524-5d95-4593-8908-d9443463e789": "https://pic.qtfm.cn/2022/0921/20220921112337.gif",
+    "radio impetus 心动电台|CN": "https://pic.qtfm.cn/2022/0921/20220921112337.gif",
+    "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": "https://raxiesfm.neocities.org/FAVICON.gif",
+    "raxies fm|CL": "https://raxiesfm.neocities.org/FAVICON.gif",
+    "rb-6087afcf-b5bb-409b-8199-b41502def6bf": "https://zamrock.net/img/favicon.gif",
+    "zamrock radio - mu relay|CH": "https://zamrock.net/img/favicon.gif",
+    "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": "https://pic.qtfm.cn/2022/0115/20220115044123.gif",
+    "涞水县怀旧音乐广播895（hls）|CN": "https://pic.qtfm.cn/2022/0115/20220115044123.gif",
+    "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif",
+    "trove radio station|NG": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif",
+    "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif",
+    "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif",
+    "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif",
+    "radyo tipiti|HT": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif",
+    "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif",
+    "bee 927 bohol|PH": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif",
+    "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": "http://radiointiraymi.com/images/cabecera1.gif",
+    "radio intiraymi del cusco 830 am|PE": "http://radiointiraymi.com/images/cabecera1.gif",
+    "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": "https://federalfm.com.uy/img/fachada.gif",
+    "federal fm 99.1|UY": "https://federalfm.com.uy/img/fachada.gif",
+    "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
+    "lele male|BG": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
+    "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
+    "radio lele male|BG": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
+    "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
+    "akademickie radio luz|PL": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
+    "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png",
+    "4ever49radio|NL": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+  },
+  "stationOverrides": {
+    "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
+      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
+    },
+    "asiafm 亞洲電台|TW": {
+      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
+    },
+    "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": {
+      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
+    },
+    "megaton cafe radio|US": {
+      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
+    },
+    "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": {
+      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
+    },
+    "cbs 파워라디오 [music fm]|KR": {
+      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
+    },
+    "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": {
+      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
+    },
+    "radio din raat 93.6 fm|BD": {
+      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
+    },
+    "rb-e312b524-5d95-4593-8908-d9443463e789": {
+      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
+    },
+    "radio impetus 心动电台|CN": {
+      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
+    },
+    "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": {
+      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
+    },
+    "raxies fm|CL": {
+      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
+    },
+    "rb-6087afcf-b5bb-409b-8199-b41502def6bf": {
+      "favicon": "https://zamrock.net/img/favicon.gif"
+    },
+    "zamrock radio - mu relay|CH": {
+      "favicon": "https://zamrock.net/img/favicon.gif"
+    },
+    "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": {
+      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+    },
+    "涞水县怀旧音乐广播895（hls）|CN": {
+      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+    },
+    "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": {
+      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+    },
+    "trove radio station|NG": {
+      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+    },
+    "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": {
+      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+    },
+    "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": {
+      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+    },
+    "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": {
+      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+    },
+    "radyo tipiti|HT": {
+      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+    },
+    "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": {
+      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+    },
+    "bee 927 bohol|PH": {
+      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+    },
+    "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": {
+      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+    },
+    "radio intiraymi del cusco 830 am|PE": {
+      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+    },
+    "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": {
+      "favicon": "https://federalfm.com.uy/img/fachada.gif"
+    },
+    "federal fm 99.1|UY": {
+      "favicon": "https://federalfm.com.uy/img/fachada.gif"
+    },
+    "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "lele male|BG": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "radio lele male|BG": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": {
+      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+    },
+    "akademickie radio luz|PL": {
+      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+    },
+    "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": {
+      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+    },
+    "4ever49radio|NL": {
+      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+    }
+  },
   "podcasts": [],
   "ssbReceivers": [],
   "weatherCities": [],
@@ -21,7 +167,7 @@
   },
   "minSupportedVersion": 0,
   "updateMessage": "",
-  "versiune_config": 21,
+  "versiune_config": 22,
   "module_active": {
     "ssb": true,
     "listen_together": true,
@@ -33,8 +179,8 @@
   "ssb_receivers": [],
   "podcasts_catalog": [],
   "meta": {
-    "version": 21,
-    "updatedAt": "2027-01-01T15:30:00+01:00"
+    "version": 22,
+    "updatedAt": "2027-01-01T16:56:00+01:00"
   },
   "features": {
     "ssb": true,
@@ -48,7 +194,116 @@
     "catalog": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
     "config": "https://cirsteaandrei86-pixel.github.io/RadioWave/app-config.json"
   },
-  "station_overrides": {},
+  "station_overrides": {
+    "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
+      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
+    },
+    "asiafm 亞洲電台|TW": {
+      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
+    },
+    "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": {
+      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
+    },
+    "megaton cafe radio|US": {
+      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
+    },
+    "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": {
+      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
+    },
+    "cbs 파워라디오 [music fm]|KR": {
+      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
+    },
+    "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": {
+      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
+    },
+    "radio din raat 93.6 fm|BD": {
+      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
+    },
+    "rb-e312b524-5d95-4593-8908-d9443463e789": {
+      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
+    },
+    "radio impetus 心动电台|CN": {
+      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
+    },
+    "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": {
+      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
+    },
+    "raxies fm|CL": {
+      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
+    },
+    "rb-6087afcf-b5bb-409b-8199-b41502def6bf": {
+      "favicon": "https://zamrock.net/img/favicon.gif"
+    },
+    "zamrock radio - mu relay|CH": {
+      "favicon": "https://zamrock.net/img/favicon.gif"
+    },
+    "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": {
+      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+    },
+    "涞水县怀旧音乐广播895（hls）|CN": {
+      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+    },
+    "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": {
+      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+    },
+    "trove radio station|NG": {
+      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+    },
+    "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": {
+      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+    },
+    "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": {
+      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+    },
+    "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": {
+      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+    },
+    "radyo tipiti|HT": {
+      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+    },
+    "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": {
+      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+    },
+    "bee 927 bohol|PH": {
+      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+    },
+    "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": {
+      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+    },
+    "radio intiraymi del cusco 830 am|PE": {
+      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+    },
+    "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": {
+      "favicon": "https://federalfm.com.uy/img/fachada.gif"
+    },
+    "federal fm 99.1|UY": {
+      "favicon": "https://federalfm.com.uy/img/fachada.gif"
+    },
+    "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "lele male|BG": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "radio lele male|BG": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
+    },
+    "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": {
+      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+    },
+    "akademickie radio luz|PL": {
+      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+    },
+    "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": {
+      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+    },
+    "4ever49radio|NL": {
+      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+    }
+  },
   "time_machine": {},
   "ssb": {
     "receivers": []
