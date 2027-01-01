@@ -1,8 +1,8 @@
 # RadioWave — Live Radio, Podcasts & SSB/HAM
 
-Live radio from around the world, podcasts, and a real SSB/HAM shortwave receiver — in one clean, fast Android app.
+Live radio and podcasts from 237 countries, Weather Radio, Android Auto, and a real SSB/HAM shortwave receiver with live KiwiSDR receivers and DX Spots — in one clean, fast Android app by Andrei Cirstea. Version 1.2.102 is currently in closed testing on Google Play.
 
-**235 countries · Live radio & podcasts · SSB/HAM · 11 languages · Android**
+**Version 1.2.102 · 237 countries · Live radio & podcasts · SSB/HAM · DX Spots · Android Auto · 11 languages**
 
 <img src="img/icons/language.svg" width="22" height="22" alt=""> **Live presentation:** [https://cirsteaandrei86-pixel.github.io/RadioWave/](https://cirsteaandrei86-pixel.github.io/RadioWave/)
 
@@ -48,7 +48,7 @@ See amateur stations reported on air right now. Tap a spot and RadioWave tunes t
 Hear three stations side by side by exact genre, then tap “Other stations” for a fresh set without scrolling back up. Compare keeps working with backup stations when the online catalog is not responding.
 
 ## Everything inside
-- <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — stations from 235 countries, country/genre/language filters, exact genre results
+- <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — stations from 237 countries, country/genre/language filters, exact genre results
 - <img src="img/icons/search.svg" width="22" height="22" alt=""> **Instant search** — results while you type: stations, podcasts, countries
 - <img src="img/icons/podcast.svg" width="22" height="22" alt=""> **Podcasts** — search, episodes, downloads, new-episode notifications
 - <img src="img/icons/radio.svg" width="22" height="22" alt=""> **SSB / HAM** — live KiwiSDR receivers, precise scale, exact 0.01 fine tuning, Presets button, listening journal, band conditions + UTC clock, filter, Auto LSB/USB, real S-meter, full-screen with status bar hidden
@@ -67,7 +67,7 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 - <img src="img/icons/bell.svg" width="22" height="22" alt=""> **Background playback** — notification, lock-screen and Bluetooth controls in sync
 
 ---
-**RadioWave** · Version 1.2.87 · Android
+**RadioWave** · Version 1.2.102 · Android
 Developed by Andrei Cirstea
 
-New in 1.2.87: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
+New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
