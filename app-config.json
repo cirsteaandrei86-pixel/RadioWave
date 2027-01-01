@@ -1,0 +1,56 @@
+{
+  "version": 21,
+  "updatedAt": "2027-01-01T15:30:00+01:00",
+  "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
+  "logoOverrides": {},
+  "stationOverrides": {},
+  "podcasts": [],
+  "ssbReceivers": [],
+  "weatherCities": [],
+  "sync": {
+    "configHours": 6,
+    "catalogHours": 6,
+    "logoDays": 7
+  },
+  "flags": {
+    "autoLogoSync": true,
+    "remoteCatalog": true
+  },
+  "theme": {
+    "brand": ""
+  },
+  "minSupportedVersion": 0,
+  "updateMessage": "",
+  "versiune_config": 21,
+  "module_active": {
+    "ssb": true,
+    "listen_together": true,
+    "time_machine": true,
+    "weather": true,
+    "compare": true,
+    "car": true
+  },
+  "ssb_receivers": [],
+  "podcasts_catalog": [],
+  "meta": {
+    "version": 21,
+    "updatedAt": "2027-01-01T15:30:00+01:00"
+  },
+  "features": {
+    "ssb": true,
+    "listen_together": true,
+    "time_machine": true,
+    "weather": true,
+    "compare": true,
+    "car": true
+  },
+  "endpoints": {
+    "catalog": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
+    "config": "https://cirsteaandrei86-pixel.github.io/RadioWave/app-config.json"
+  },
+  "station_overrides": {},
+  "time_machine": {},
+  "ssb": {
+    "receivers": []
+  }
+}
