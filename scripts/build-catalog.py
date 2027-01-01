@@ -22,6 +22,7 @@ import json
 import os
 import math
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -281,7 +282,27 @@ def compact(r):
     return out
 
 
+def sync_to_latest_main():
+    # Queued Actions runs start from an older commit while main has moved
+    # on, so the workflow's plain git push is rejected (non-fast-forward)
+    # and the run fails. In Actions, first jump to the latest main (newest
+    # script + logo cache) and re-run once from there.
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    if os.environ.get("RW_CATALOG_SYNCED"):
+        return
+    try:
+        subprocess.run(["git", "fetch", "origin", "main"], check=True)
+        subprocess.run(["git", "reset", "--hard", "origin/main"], check=True)
+    except Exception as exc:
+        print(f"sync to latest main skipped: {exc}")
+        return
+    os.environ["RW_CATALOG_SYNCED"] = "1"
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)])
+
+
 def main():
+    sync_to_latest_main()
     started = time.time()
     rows = fetch_all()
     print(f"fetched {len(rows)} stations")
