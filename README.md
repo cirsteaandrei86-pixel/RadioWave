@@ -34,6 +34,12 @@ Slide the precise analogue scale and tune live shortwave receivers around the wo
 ## Every function, one tap away
 The More screen keeps everything organized compactly — Podcasts, Radio map, Listen Together and SSB / HAM, plus Surprise me, Focus mode, Compare stations, Time Machine, Weather radio, Radio alarm, your library, Car mode and Settings. Create a Listen Together room and hear the same station in sync with friends.
 
+## Streams that recover by themselves
+
+If a station stream fails, RadioWave automatically tries the other stream addresses for the same station — including alternate playlist entries — so listening continues without hunting for another station.
+
+SSB audio is gentler too: less metallic noise reduction and slow AGC with a soft limiter, so fading shortwave voices stay easier to listen to.
+
 ## Listen together, in sync
 Create a room and share the code — friends join in seconds and hear the same station, in sync with you. The host picks any station to start, everyone follows automatically, and the room can be ended at any time.
 
@@ -57,6 +63,8 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 - <img src="img/icons/weather.svg" width="22" height="22" alt=""> **Weather radio** — live weather for your city or any city, matched with music
 - <img src="img/icons/people.svg" width="22" height="22" alt=""> **Listen Together** — same station, in sync, with friends
 - <img src="img/icons/radar.svg" width="22" height="22" alt=""> **Song Radar** — alerts when your artist plays on the radio
+- **Multi-URL failover** — if a stream fails, the other addresses for the same station are tried automatically
+- **Gentler SSB audio** — less metallic NR, slow AGC and a soft limiter for fading signals
 - <img src="img/icons/car.svg" width="22" height="22" alt=""> **Car mode & Android Auto** — big, simple driving controls
 - <img src="img/icons/alarm.svg" width="22" height="22" alt=""> **Radio alarm & sleep timer**
 - <img src="img/icons/record.svg" width="22" height="22" alt=""> **Recording** — keep live radio in your library
@@ -70,4 +78,4 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 **RadioWave** · Version 1.2.102 · Android
 Developed by Andrei Cirstea
 
-New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
+Latest improvements: multi-URL stream failover; gentler SSB noise reduction with slow AGC and a soft limiter. New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
