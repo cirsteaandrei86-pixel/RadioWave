@@ -64,7 +64,7 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 - <img src="img/icons/people.svg" width="22" height="22" alt=""> **Listen Together** — same station, in sync, with friends
 - <img src="img/icons/radar.svg" width="22" height="22" alt=""> **Song Radar** — alerts when your artist plays on the radio
 - **Multi-URL failover** — if a stream fails, the other addresses for the same station are tried automatically
-- **Podcast queue** — add episodes to Up next and they play one after another automatically
+- **Podcast queue** — add episodes to Up next and they play one after another automatically; Up next also appears in Android Auto
 - **Gentler SSB audio** — less metallic NR, slow AGC and a soft limiter for fading signals
 - <img src="img/icons/car.svg" width="22" height="22" alt=""> **Car mode & Android Auto** — big, simple driving controls
 - <img src="img/icons/alarm.svg" width="22" height="22" alt=""> **Radio alarm & sleep timer**
@@ -79,4 +79,4 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 **RadioWave** · Version 1.2.102 · Android
 Developed by Andrei Cirstea
 
-Latest improvements: podcast Up next queue; multi-URL stream failover; gentler SSB noise reduction with slow AGC and a soft limiter. New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
+Latest improvements: Up next in Android Auto and modern Car Mode (Favorites / Up next / Recent); podcast Up next queue; multi-URL stream failover; gentler SSB noise reduction with slow AGC and a soft limiter. New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
