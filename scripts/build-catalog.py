@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build catalog.json (logo-cache merge v23) for RadioWave from Radio Browser.
+"""Build catalog.json (logo-cache merge v25) for RadioWave from Radio Browser.
 
 Runs on a schedule in GitHub Actions (see .github/workflows/catalog.yml),
 so the app downloads one already-cleaned, deduped JSON file instead of
