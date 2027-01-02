@@ -1,6 +1,6 @@
 {
-  "version": 29,
-  "updatedAt": "2027-01-02T06:40:00+01:00",
+  "version": 30,
+  "updatedAt": "2027-01-02T06:55:00+01:00",
   "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
   "logoOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
@@ -315,7 +315,7 @@
   "weatherCities": [],
   "sync": {
     "configMinutes": 2,
-    "catalogHours": 1
+    "catalogHours": 0.5
   },
   "flags": {
     "autoLogoSync": true,
@@ -327,7 +327,7 @@
   },
   "minSupportedVersion": 0,
   "updateMessage": "",
-  "versiune_config": 29,
+  "versiune_config": 30,
   "module_active": {
     "ssb": true,
     "listen_together": true,
@@ -339,8 +339,8 @@
   "ssb_receivers": [],
   "podcasts_catalog": [],
   "meta": {
-    "version": 29,
-    "updatedAt": "2027-01-02T06:40:00+01:00"
+    "version": 30,
+    "updatedAt": "2027-01-02T06:55:00+01:00"
   },
   "features": {
     "ssb": true,
