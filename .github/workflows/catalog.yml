@@ -5,7 +5,7 @@ name: Update station catalog
 # needing a Google Play update. Free on this public repository.
 on:
   schedule:
-    - cron: "17 */6 * * *" # every 6 hours
+    - cron: "*/30 * * * *" # every 30 minutes
   workflow_dispatch: {}
   push:
     paths:
