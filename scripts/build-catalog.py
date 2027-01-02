@@ -307,7 +307,11 @@ def compact(r):
             alts = [alt]
     if alts:
         out["a"] = alts[0]  # older app versions: single alternate
-        out["e"] = alts     # v229+: every alternate, failover order
+        if len(alts) > 1:
+            out["e"] = alts  # v229+: every alternate, failover order
+        # one alternate: "a" alone is enough (app unions a+e);
+        # dropping the duplicate "e" shrinks the 30-min catalog
+        # download/parse on the phone.
     if tags:
         out["t"] = tags
     if r.get("bitrate"):
@@ -565,6 +569,13 @@ def generic_logo_reason(station, shared):
         return None
     if station.get("i") in KNOWN_REAL_LOGOS:
         return "known-real"
+    if host(fav).endswith("favicon.im"):
+        # favicon.im answers a grey disc/arrow SVG for domains with
+        # no icon of their own (play.easy.radio, co.ug, ...); the
+        # WebView renders that SVG large and native analysis calls
+        # it "unknown", so the arrow stays on the card. Never keep
+        # a favicon-service logo: wordmark (or known real) instead.
+        return "favicon-service-arrow"
     embedded = embedded_favicon_domain(fav)
     if embedded:
         parts = embedded.split(".")
@@ -775,10 +786,8 @@ def fix_generic_logos(stations):
         if real:
             s["f"] = real
             continue
-        if reason == "svg-ico-logo" and s.get("p") and host(s["p"]):
-            s["f"] = ("https://www.google.com/s2/favicons?domain="
-                      + host(s["p"]) + "&sz=128")
-            continue
+        # svg-ico-logo: hosted wordmark below. The old google-s2
+        # substitute could itself be the service default icon.
         os.makedirs(gen_dir, exist_ok=True)
         _write_if_changed(os.path.join(gen_dir, s["i"] + ".png"),
                           wordmark_png(s.get("n"), s["i"]))
@@ -853,6 +862,32 @@ def fix_shared_homepage_logos(stations):
     if fixed:
         print(f"shared-hosting homepages dropped so the real logo "
               f"shows instead of the generic arrow: {fixed}")
+    return stations
+
+
+def fix_demoted_logos(stations):
+    """Real catalog logos the app demotes behind homepage icons.
+
+    imgPhotoRisk/imgPhotoUpload demote off-site/uploads jpg/webp
+    logos (Greatest Hits Radio bauerradio jpg) behind homepage
+    site-icon candidates; when those are missing/generic, the
+    generic arrow/globe loads first and stops the chain before
+    the real logo. A URL fragment is never sent to the server
+    (a ?query broke some WordPress hosts in testing) but makes
+    the app treat the verified catalog artwork as a logo, so it
+    is tried first. Photo-upload hosts (zeno/fbcdn/avatar paths,
+    the selfie risk the demotion exists for) stay demoted.
+    """
+    fixed = 0
+    for s in stations:
+        fav = (s.get("f") or "").strip()
+        if not fav or "#" in fav or _PHOTO_UPLOAD_PAT.search(fav):
+            continue
+        if logo_demoted_in_app(s):
+            s["f"] = fav + "#rw-logo"
+            fixed += 1
+    if fixed:
+        print(f"demoted real logos un-demoted via fragment: {fixed}")
     return stations
 
 
@@ -1270,36 +1305,158 @@ def filter_broken_streams(stations):
 # automatically here; entries are tracked in _autoCompareLogoIds
 # so stale ones are pruned and manual overrides are never touched.
 COMPARE_GENRES = ("pop", "rock", "jazz", "news", "dance")
+POOL_STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                               "pool-logo-state.json")
 
 
-def update_compare_logo_overrides(stations):
+def _pool_artwork(row, by_uuid, gen_dir):
+    """Artwork to pin for a pool station: catalog logo if we have
+    the station, else its raw favicon when that is a real logo,
+    else a hosted wordmark PNG (generated here, published with
+    the catalog)."""
+    uuid = row.get("stationuuid") or ""
+    cat = by_uuid.get(uuid)
+    if cat and cat.get("f"):
+        return cat["f"]
+    fav = (row.get("favicon") or "").strip()
+    probe = {"i": uuid, "n": row.get("name"), "f": fav,
+             "p": row.get("homepage")}
+    if (fav and not generic_logo_reason(probe, {})
+            and not fav.split("?")[0].lower().endswith((".svg", ".ico"))
+            and not logo_demoted_in_app(probe)):
+        return fav
+    os.makedirs(gen_dir, exist_ok=True)
+    _write_if_changed(os.path.join(gen_dir, uuid + ".png"),
+                      wordmark_png(clean_name(row.get("name")), uuid))
+    return GEN_BASE + uuid + ".png"
+
+
+def _logo_at_risk(row, by_uuid):
+    """Raw RB favicon may show initials/arrow or be dropped by
+    hide-without-logo, or differ from the catalog artwork a stale
+    phone cache (Time 6h / Compare pool) still holds."""
+    uuid = row.get("stationuuid") or ""
+    fav = (row.get("favicon") or "").strip()
+    cat = by_uuid.get(uuid)
+    if not fav or cat is None:
+        return True
+    if cat.get("f") and cat["f"] != fav:
+        return True
+    probe = {"i": uuid, "n": row.get("name"), "f": fav,
+             "p": row.get("homepage")}
+    if generic_logo_reason(probe, {}):
+        return True
+    if fav.split("?")[0].lower().endswith((".svg", ".ico")):
+        return True
+    if logo_demoted_in_app(probe):
+        return True
+    # Platform-uploaded artwork (uber/zeno/laut/...): the app can
+    # demote it behind homepage/stream-host candidates, whose
+    # generic icon then wins (Easy 70s grey arrow).
+    if root_host(host(fav)) in FAVICON_PLATFORM_ROOTS | {
+            "uber.radio", "exclusive.radio", "you.radio"}:
+        return True
+    return False
+
+
+def update_pool_logo_overrides(stations, rows):
+    """Pin logoOverrides for the exact pools the app picks from.
+
+    Compare/Time/Top fetch Radio Browser directly, bypassing our
+    catalog, and phone caches of those pools live for hours, so
+    catalog artwork alone never reaches them. The previous pin
+    used our catalog's top-per-country, which is NOT the app pool
+    (dedupe/cap/click drift): 4-15 pool stations per genre had no
+    pin, several with an empty raw favicon, so hide-without-logo
+    dropped the third Compare card (Andrei: still 2). Now the
+    pool is rebuilt from the same RB rows the app queries:
+    Compare = tagExact genre, clickcount, limit 200, first per
+    country, every one pinned; Time = decade tags, votes, the
+    at-risk ones pinned (Greatest Hits Radio demoted jpg,
+    Easy 70s platform upload). Tracking state lives in
+    scripts/pool-logo-state.json, NOT in app-config.json: the
+    old _autoCompareLogoIds block was 32KB of the 107KB config
+    the phone downloads and parses every few minutes.
+    """
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "..")
     config_path = os.path.join(root, "app-config.json")
+    gen_dir = os.path.join(root, "img", "gen")
     try:
         with open(config_path, encoding="utf-8") as fh:
             config = json.load(fh)
     except Exception as exc:
-        print(f"compare logo overrides skipped: {exc}")
+        print(f"pool logo overrides skipped: {exc}")
         return
     overrides = config.get("logoOverrides")
     if not isinstance(overrides, dict):
         overrides = {}
         config["logoOverrides"] = overrides
-    auto_prev = config.get("_autoCompareLogoIds")
-    auto_prev = auto_prev if isinstance(auto_prev, dict) else {}
+    auto_prev = {}
+    try:
+        with open(POOL_STATE_FILE, encoding="utf-8") as fh:
+            auto_prev = json.load(fh)
+    except Exception:
+        # migrate tracking out of the served config (one time)
+        auto_prev = config.get("_autoCompareLogoIds") or {}
+    if not isinstance(auto_prev, dict):
+        auto_prev = {}
+    by_uuid = {s["i"]: s for s in stations}
     wanted = {}
+
+    def pin(row):
+        uuid = row.get("stationuuid") or ""
+        if uuid:
+            wanted["rb-" + uuid] = _pool_artwork(row, by_uuid, gen_dir)
+
+    live = [r for r in rows
+            if r.get("stationuuid") and r.get("url_resolved")
+            and r.get("lastcheckok") in (1, "1", True)]
     for genre in COMPARE_GENRES:
-        rows = [s for s in stations
-                if genre in (s.get("t") or []) and s.get("f")]
-        rows.sort(key=lambda s: -(s.get("k") or 0))
-        seen_cc = set()
-        for s in rows[:200]:
-            cc = (s.get("c") or "").upper()
-            if not cc or cc in seen_cc:
+        pool = [r for r in live
+                if genre in [t.strip().lower() for t in
+                             (r.get("tags") or "").split(",")]]
+        pool.sort(key=lambda r: -(r.get("clickcount") or 0))
+        seen_cc = {}
+        for r in pool[:200]:
+            cc = (r.get("countrycode") or "").strip().upper()
+            if not cc or seen_cc.get(cc, 0) >= 3:
                 continue
-            seen_cc.add(cc)
-            wanted["rb-" + s["i"]] = s["f"]
+            seen_cc[cc] = seen_cc.get(cc, 0) + 1
+            # First per country is the pool pick; the app may skip
+            # it (country-mismatch / genre name guard) and take the
+            # next. Pin every at-risk pick/runner-up: a non-at-risk
+            # raw logo already shows and is never dropped, and
+            # pinning all 223 pool stations bloated the config the
+            # phone parses on a timer (touch lag).
+            if _logo_at_risk(r, by_uuid):
+                pin(r)
+    # Time Machine: mirror the app ranking (decade in the name
+    # beats votes, so Easy 70s with 6 votes still makes the
+    # top-18 pool) and pin at-risk artwork in the top 30/decade.
+    for dec in (1970, 1980, 1990, 2000, 2010, 2020):
+        tags = (f"{dec}s", f"{str(dec)[2:]}s")
+        pool = [r for r in live
+                if any(t in [x.strip().lower() for x in
+                             (r.get("tags") or "").split(",")]
+                       for t in tags)]
+        def time_score(r, dec=dec):
+            name = (r.get("name") or "").lower()
+            short = str(dec)[2:] + "s"
+            sc = 0
+            if short in name or str(dec) in name:
+                sc += 100
+            decade_tags = [t for t in (r.get("tags") or "").split(",")
+                           if re.fullmatch(r"(19|20)\d0s",
+                                           t.strip().lower())]
+            sc -= max(0, len(decade_tags) - 1) * 8
+            sc += math.log10(1 + (r.get("votes") or 0)) * 4
+            sc += math.log10(1 + (r.get("clickcount") or 0))
+            return sc
+        pool.sort(key=lambda r: -time_score(r))
+        for r in pool[:30]:
+            if _logo_at_risk(r, by_uuid):
+                pin(r)
     changed = 0
     for key, url in list(auto_prev.items()):
         if key not in wanted and overrides.get(key) == url:
@@ -1313,16 +1470,26 @@ def update_compare_logo_overrides(stations):
             overrides[key] = url
             changed += 1
         auto_now[key] = url
-    config["_autoCompareLogoIds"] = auto_now
-    if changed:
+    # Slim the served config (phone downloads/parses it on a
+    # timer; size is touch lag): tracking state out, duplicate
+    # station_overrides copy out (app reads stationOverrides).
+    slimmed = 0
+    for dead in ("_autoCompareLogoIds", "station_overrides"):
+        if dead in config:
+            del config[dead]
+            slimmed += 1
+    try:
+        with open(POOL_STATE_FILE, "w", encoding="utf-8") as fh:
+            json.dump(auto_now, fh, ensure_ascii=False, sort_keys=True)
+            fh.write("\n")
+    except OSError as exc:
+        print(f"pool logo state not saved: {exc}")
+    if changed or slimmed:
         with open(config_path, "w", encoding="utf-8") as fh:
             json.dump(config, fh, ensure_ascii=False, indent=1)
             fh.write("\n")
-        print(f"compare logo overrides auto-updated: "
-              f"{len(auto_now)} pinned, {changed} changed")
-    else:
-        print(f"compare logo overrides already current: "
-              f"{len(auto_now)} pinned")
+    print(f"pool logo overrides: {len(auto_now)} pinned, "
+          f"{changed} changed, config slimmed {slimmed}")
 
 
 def publish_lele_png():
@@ -1354,7 +1521,8 @@ def publish_catalog_and_wordmarks():
     try:
         subprocess.run(["git", "add", "catalog.json", "img/gen",
                         "img/lele-male.png", "stream-health.json",
-                        "app-config.json"], check=True)
+                        "app-config.json",
+                        "scripts/pool-logo-state.json"], check=True)
         staged = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if staged.returncode == 0:
             return
@@ -1421,8 +1589,9 @@ def main():
     stations = merge_duplicates(stations)
     stations = fix_generic_logos(stations)
     stations = fix_shared_homepage_logos(stations)
+    stations = fix_demoted_logos(stations)
     stations = filter_broken_streams(stations)
-    update_compare_logo_overrides(stations)
+    update_pool_logo_overrides(stations, rows)
     publish_lele_png()
     payload = {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
