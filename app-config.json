@@ -1,606 +1,662 @@
 {
-  "version": 30,
-  "updatedAt": "2027-01-02T06:55:00+01:00",
-  "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
-  "logoOverrides": {
-    "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
-    "asiafm 亞洲電台|TW": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
-    "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif",
-    "megaton cafe radio|US": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif",
-    "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": "https://pic.qtfm.cn/2024/0524/20240524014731.gif",
-    "cbs 파워라디오 [music fm]|KR": "https://pic.qtfm.cn/2024/0524/20240524014731.gif",
-    "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif",
-    "radio din raat 93.6 fm|BD": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif",
-    "rb-e312b524-5d95-4593-8908-d9443463e789": "https://pic.qtfm.cn/2022/0921/20220921112337.gif",
-    "radio impetus 心动电台|CN": "https://pic.qtfm.cn/2022/0921/20220921112337.gif",
-    "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": "https://raxiesfm.neocities.org/FAVICON.gif",
-    "raxies fm|CL": "https://raxiesfm.neocities.org/FAVICON.gif",
-    "rb-6087afcf-b5bb-409b-8199-b41502def6bf": "https://zamrock.net/img/favicon.gif",
-    "zamrock radio - mu relay|CH": "https://zamrock.net/img/favicon.gif",
-    "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": "https://pic.qtfm.cn/2022/0115/20220115044123.gif",
-    "涞水县怀旧音乐广播895（hls）|CN": "https://pic.qtfm.cn/2022/0115/20220115044123.gif",
-    "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif",
-    "trove radio station|NG": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif",
-    "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif",
-    "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif",
-    "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif",
-    "radyo tipiti|HT": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif",
-    "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif",
-    "bee 927 bohol|PH": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif",
-    "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": "http://radiointiraymi.com/images/cabecera1.gif",
-    "radio intiraymi del cusco 830 am|PE": "http://radiointiraymi.com/images/cabecera1.gif",
-    "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": "https://federalfm.com.uy/img/fachada.gif",
-    "federal fm 99.1|UY": "https://federalfm.com.uy/img/fachada.gif",
-    "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
-    "lele male|BG": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
-    "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
-    "radio lele male|BG": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg",
-    "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
-    "akademickie radio luz|PL": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
-    "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png",
-    "4ever49radio|NL": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png",
-    "rb-961b7325-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg",
-    ".977 80s|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg",
-    "rb-961d5c4e-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg",
-    ".977 hitz|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg",
-    "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__trance__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__techno__ by rautemusik.fm|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__lounge__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-961dbb40-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg",
-    ".977 the mix|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg",
-    "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__club__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__house__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__90s__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-e73254fa-6601-4cef-8b62-4aec024634bb": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__goldies__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "__80s__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
-    "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg",
-    ".quran radio|AE": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg",
-    "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg",
-    ".beautiful recitation|BH": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg",
-    "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg",
-    ".شهر رمضان|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg",
-    "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg",
-    ".صور من حياة الصحابة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg",
-    "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg",
-    ".مختصر السيرة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg",
-    "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
-    "’t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
-    "'t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
-    "t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
-    "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg",
-    "630 ched|CA": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg",
-    "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png",
-    "91.9 prime radio kampala|UG": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
+ "version": 31,
+ "updatedAt": "2027-01-02T06:55:00+01:00",
+ "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
+ "logoOverrides": {
+  "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
+  "asiafm 亞洲電台|TW": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
+  "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif",
+  "megaton cafe radio|US": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif",
+  "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": "https://pic.qtfm.cn/2024/0524/20240524014731.gif",
+  "cbs 파워라디오 [music fm]|KR": "https://pic.qtfm.cn/2024/0524/20240524014731.gif",
+  "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif",
+  "radio din raat 93.6 fm|BD": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif",
+  "rb-e312b524-5d95-4593-8908-d9443463e789": "https://pic.qtfm.cn/2022/0921/20220921112337.gif",
+  "radio impetus 心动电台|CN": "https://pic.qtfm.cn/2022/0921/20220921112337.gif",
+  "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": "https://raxiesfm.neocities.org/FAVICON.gif",
+  "raxies fm|CL": "https://raxiesfm.neocities.org/FAVICON.gif",
+  "rb-6087afcf-b5bb-409b-8199-b41502def6bf": "https://zamrock.net/img/favicon.gif",
+  "zamrock radio - mu relay|CH": "https://zamrock.net/img/favicon.gif",
+  "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": "https://pic.qtfm.cn/2022/0115/20220115044123.gif",
+  "涞水县怀旧音乐广播895（hls）|CN": "https://pic.qtfm.cn/2022/0115/20220115044123.gif",
+  "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif",
+  "trove radio station|NG": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif",
+  "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif",
+  "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif",
+  "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif",
+  "radyo tipiti|HT": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif",
+  "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif",
+  "bee 927 bohol|PH": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif",
+  "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": "http://radiointiraymi.com/images/cabecera1.gif",
+  "radio intiraymi del cusco 830 am|PE": "http://radiointiraymi.com/images/cabecera1.gif",
+  "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": "https://federalfm.com.uy/img/fachada.gif",
+  "federal fm 99.1|UY": "https://federalfm.com.uy/img/fachada.gif",
+  "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png",
+  "lele male|BG": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png",
+  "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png",
+  "radio lele male|BG": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png",
+  "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
+  "akademickie radio luz|PL": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1",
+  "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png",
+  "4ever49radio|NL": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png",
+  "rb-961b7325-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png",
+  ".977 80s|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png",
+  "rb-961d5c4e-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png",
+  ".977 hitz|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png",
+  "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__trance__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__techno__ by rautemusik.fm|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__lounge__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-961dbb40-0601-11e8-ae97-52543be04c81": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png",
+  ".977 the mix|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png",
+  "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__club__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__house__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__90s__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-e73254fa-6601-4cef-8b62-4aec024634bb": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__goldies__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "__80s__ by rautemusik (rm.fm)|DE": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128",
+  "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png",
+  ".quran radio|AE": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png",
+  "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png",
+  ".beautiful recitation|BH": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png",
+  "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png",
+  ".شهر رمضان|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png",
+  "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png",
+  ".صور من حياة الصحابة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png",
+  "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png",
+  ".مختصر السيرة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png",
+  "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+  "’t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+  "'t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+  "t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+  "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg",
+  "630 ched|CA": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg",
+  "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png",
+  "91.9 prime radio kampala|UG": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png",
+  "977 80s|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png",
+  "977 hitz|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png",
+  "977 the mix|US": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png",
+  "quran radio|AE": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png",
+  "beautiful recitation|BH": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png",
+  "شهر رمضان|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png",
+  "صور من حياة الصحابة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png",
+  "مختصر السيرة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png"
+ },
+ "stationOverrides": {
+  "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
+   "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
   },
-  "stationOverrides": {
-    "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
-      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
-    },
-    "asiafm 亞洲電台|TW": {
-      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
-    },
-    "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": {
-      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
-    },
-    "megaton cafe radio|US": {
-      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
-    },
-    "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": {
-      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
-    },
-    "cbs 파워라디오 [music fm]|KR": {
-      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
-    },
-    "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": {
-      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
-    },
-    "radio din raat 93.6 fm|BD": {
-      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
-    },
-    "rb-e312b524-5d95-4593-8908-d9443463e789": {
-      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
-    },
-    "radio impetus 心动电台|CN": {
-      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
-    },
-    "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": {
-      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
-    },
-    "raxies fm|CL": {
-      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
-    },
-    "rb-6087afcf-b5bb-409b-8199-b41502def6bf": {
-      "favicon": "https://zamrock.net/img/favicon.gif"
-    },
-    "zamrock radio - mu relay|CH": {
-      "favicon": "https://zamrock.net/img/favicon.gif"
-    },
-    "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": {
-      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
-    },
-    "涞水县怀旧音乐广播895（hls）|CN": {
-      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
-    },
-    "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": {
-      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
-    },
-    "trove radio station|NG": {
-      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
-    },
-    "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": {
-      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
-    },
-    "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": {
-      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
-    },
-    "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": {
-      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
-    },
-    "radyo tipiti|HT": {
-      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
-    },
-    "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": {
-      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
-    },
-    "bee 927 bohol|PH": {
-      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
-    },
-    "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": {
-      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
-    },
-    "radio intiraymi del cusco 830 am|PE": {
-      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
-    },
-    "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": {
-      "favicon": "https://federalfm.com.uy/img/fachada.gif"
-    },
-    "federal fm 99.1|UY": {
-      "favicon": "https://federalfm.com.uy/img/fachada.gif"
-    },
-    "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "lele male|BG": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "radio lele male|BG": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": {
-      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
-    },
-    "akademickie radio luz|PL": {
-      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
-    },
-    "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": {
-      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
-    },
-    "4ever49radio|NL": {
-      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
-    },
-    "rb-961b7325-0601-11e8-ae97-52543be04c81": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
-    },
-    ".977 80s|US": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
-    },
-    "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
-    },
-    ".977 hitz|US": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
-    },
-    "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__trance__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__techno__ by rautemusik.fm|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__lounge__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
-    },
-    ".977 the mix|US": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
-    },
-    "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__club__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__house__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__90s__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-e73254fa-6601-4cef-8b62-4aec024634bb": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__goldies__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__80s__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
-    },
-    ".quran radio|AE": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
-    },
-    "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
-    },
-    ".beautiful recitation|BH": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
-    },
-    "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
-    },
-    ".شهر رمضان|TN": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
-    },
-    "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
-    },
-    ".صور من حياة الصحابة|TN": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
-    },
-    "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
-    },
-    ".مختصر السيرة|TN": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
-    },
-    "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "’t is vloms|BE": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "'t is vloms|BE": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "t is vloms|BE": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": {
-      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
-    },
-    "630 ched|CA": {
-      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
-    },
-    "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": {
-      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
-    },
-    "91.9 prime radio kampala|UG": {
-      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
-    }
+  "asiafm 亞洲電台|TW": {
+   "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
   },
-  "podcasts": [],
-  "ssbReceivers": [],
-  "weatherCities": [],
-  "sync": {
-    "configMinutes": 2,
-    "catalogHours": 0.5
+  "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": {
+   "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
   },
-  "flags": {
-    "autoLogoSync": true,
-    "remoteCatalog": true,
-    "hideWithoutLogo": true
+  "megaton cafe radio|US": {
+   "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
   },
-  "theme": {
-    "brand": ""
+  "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": {
+   "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
   },
-  "minSupportedVersion": 0,
-  "updateMessage": "",
-  "versiune_config": 30,
-  "module_active": {
-    "ssb": true,
-    "listen_together": true,
-    "time_machine": true,
-    "weather": true,
-    "compare": true,
-    "car": true
+  "cbs 파워라디오 [music fm]|KR": {
+   "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
   },
-  "ssb_receivers": [],
-  "podcasts_catalog": [],
-  "meta": {
-    "version": 30,
-    "updatedAt": "2027-01-02T06:55:00+01:00"
+  "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": {
+   "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
   },
-  "features": {
-    "ssb": true,
-    "listen_together": true,
-    "time_machine": true,
-    "weather": true,
-    "compare": true,
-    "car": true
+  "radio din raat 93.6 fm|BD": {
+   "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
   },
-  "endpoints": {
-    "catalog": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
-    "config": "https://cirsteaandrei86-pixel.github.io/RadioWave/app-config.json"
+  "rb-e312b524-5d95-4593-8908-d9443463e789": {
+   "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
   },
-  "station_overrides": {
-    "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
-      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
-    },
-    "asiafm 亞洲電台|TW": {
-      "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
-    },
-    "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": {
-      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
-    },
-    "megaton cafe radio|US": {
-      "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
-    },
-    "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": {
-      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
-    },
-    "cbs 파워라디오 [music fm]|KR": {
-      "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
-    },
-    "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": {
-      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
-    },
-    "radio din raat 93.6 fm|BD": {
-      "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
-    },
-    "rb-e312b524-5d95-4593-8908-d9443463e789": {
-      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
-    },
-    "radio impetus 心动电台|CN": {
-      "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
-    },
-    "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": {
-      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
-    },
-    "raxies fm|CL": {
-      "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
-    },
-    "rb-6087afcf-b5bb-409b-8199-b41502def6bf": {
-      "favicon": "https://zamrock.net/img/favicon.gif"
-    },
-    "zamrock radio - mu relay|CH": {
-      "favicon": "https://zamrock.net/img/favicon.gif"
-    },
-    "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": {
-      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
-    },
-    "涞水县怀旧音乐广播895（hls）|CN": {
-      "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
-    },
-    "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": {
-      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
-    },
-    "trove radio station|NG": {
-      "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
-    },
-    "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": {
-      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
-    },
-    "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": {
-      "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
-    },
-    "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": {
-      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
-    },
-    "radyo tipiti|HT": {
-      "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
-    },
-    "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": {
-      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
-    },
-    "bee 927 bohol|PH": {
-      "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
-    },
-    "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": {
-      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
-    },
-    "radio intiraymi del cusco 830 am|PE": {
-      "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
-    },
-    "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": {
-      "favicon": "https://federalfm.com.uy/img/fachada.gif"
-    },
-    "federal fm 99.1|UY": {
-      "favicon": "https://federalfm.com.uy/img/fachada.gif"
-    },
-    "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "lele male|BG": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "radio lele male|BG": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.svg"
-    },
-    "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": {
-      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
-    },
-    "akademickie radio luz|PL": {
-      "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
-    },
-    "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": {
-      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
-    },
-    "4ever49radio|NL": {
-      "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
-    },
-    "rb-961b7325-0601-11e8-ae97-52543be04c81": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
-    },
-    ".977 80s|US": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
-    },
-    "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
-    },
-    ".977 hitz|US": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
-    },
-    "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__trance__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__techno__ by rautemusik.fm|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__lounge__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
-    },
-    ".977 the mix|US": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
-    },
-    "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__club__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__house__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__90s__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-e73254fa-6601-4cef-8b62-4aec024634bb": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__goldies__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "__80s__ by rautemusik (rm.fm)|DE": {
-      "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
-    },
-    "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
-    },
-    ".quran radio|AE": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
-    },
-    "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
-    },
-    ".beautiful recitation|BH": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
-    },
-    "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
-    },
-    ".شهر رمضان|TN": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
-    },
-    "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
-    },
-    ".صور من حياة الصحابة|TN": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
-    },
-    "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
-    },
-    ".مختصر السيرة|TN": {
-      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
-    },
-    "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "’t is vloms|BE": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "'t is vloms|BE": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "t is vloms|BE": {
-      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
-    },
-    "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": {
-      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
-    },
-    "630 ched|CA": {
-      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
-    },
-    "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": {
-      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
-    },
-    "91.9 prime radio kampala|UG": {
-      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
-    }
+  "radio impetus 心动电台|CN": {
+   "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
   },
-  "time_machine": {},
-  "ssb": {
-    "receivers": []
+  "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": {
+   "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
   },
-  "sports": {
-    "refreshMinutes": 1,
-    "sources": [
-      "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/basketball/euroleague/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard",
-      "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard"
-    ]
+  "raxies fm|CL": {
+   "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
+  },
+  "rb-6087afcf-b5bb-409b-8199-b41502def6bf": {
+   "favicon": "https://zamrock.net/img/favicon.gif"
+  },
+  "zamrock radio - mu relay|CH": {
+   "favicon": "https://zamrock.net/img/favicon.gif"
+  },
+  "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": {
+   "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+  },
+  "涞水县怀旧音乐广播895（hls）|CN": {
+   "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+  },
+  "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": {
+   "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+  },
+  "trove radio station|NG": {
+   "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+  },
+  "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": {
+   "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+  },
+  "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": {
+   "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+  },
+  "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": {
+   "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+  },
+  "radyo tipiti|HT": {
+   "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+  },
+  "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": {
+   "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+  },
+  "bee 927 bohol|PH": {
+   "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+  },
+  "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": {
+   "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+  },
+  "radio intiraymi del cusco 830 am|PE": {
+   "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+  },
+  "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": {
+   "favicon": "https://federalfm.com.uy/img/fachada.gif"
+  },
+  "federal fm 99.1|UY": {
+   "favicon": "https://federalfm.com.uy/img/fachada.gif"
+  },
+  "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "lele male|BG": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "radio lele male|BG": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": {
+   "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+  },
+  "akademickie radio luz|PL": {
+   "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+  },
+  "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": {
+   "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+  },
+  "4ever49radio|NL": {
+   "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+  },
+  "rb-961b7325-0601-11e8-ae97-52543be04c81": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png"
+  },
+  ".977 80s|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png"
+  },
+  "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png"
+  },
+  ".977 hitz|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png"
+  },
+  "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__trance__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__techno__ by rautemusik.fm|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__lounge__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png"
+  },
+  ".977 the mix|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png"
+  },
+  "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__club__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__house__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__90s__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-e73254fa-6601-4cef-8b62-4aec024634bb": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__goldies__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__80s__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png"
+  },
+  ".quran radio|AE": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png"
+  },
+  "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png"
+  },
+  ".beautiful recitation|BH": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png"
+  },
+  "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png"
+  },
+  ".شهر رمضان|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png"
+  },
+  "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png"
+  },
+  ".صور من حياة الصحابة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png"
+  },
+  "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png"
+  },
+  ".مختصر السيرة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png"
+  },
+  "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "’t is vloms|BE": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "'t is vloms|BE": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "t is vloms|BE": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": {
+   "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+  },
+  "630 ched|CA": {
+   "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+  },
+  "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": {
+   "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
+  },
+  "91.9 prime radio kampala|UG": {
+   "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
+  },
+  "977 80s|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png"
+  },
+  "977 hitz|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png"
+  },
+  "977 the mix|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png"
+  },
+  "quran radio|AE": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png"
+  },
+  "beautiful recitation|BH": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png"
+  },
+  "شهر رمضان|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png"
+  },
+  "صور من حياة الصحابة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png"
+  },
+  "مختصر السيرة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png"
   }
+ },
+ "podcasts": [],
+ "ssbReceivers": [],
+ "weatherCities": [],
+ "sync": {
+  "configMinutes": 2,
+  "catalogHours": 0.5
+ },
+ "flags": {
+  "autoLogoSync": true,
+  "remoteCatalog": true,
+  "hideWithoutLogo": true
+ },
+ "theme": {
+  "brand": ""
+ },
+ "minSupportedVersion": 0,
+ "updateMessage": "",
+ "versiune_config": 31,
+ "module_active": {
+  "ssb": true,
+  "listen_together": true,
+  "time_machine": true,
+  "weather": true,
+  "compare": true,
+  "car": true
+ },
+ "ssb_receivers": [],
+ "podcasts_catalog": [],
+ "meta": {
+  "version": 31,
+  "updatedAt": "2027-01-02T07:20:00+01:00"
+ },
+ "features": {
+  "ssb": true,
+  "listen_together": true,
+  "time_machine": true,
+  "weather": true,
+  "compare": true,
+  "car": true
+ },
+ "endpoints": {
+  "catalog": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
+  "config": "https://cirsteaandrei86-pixel.github.io/RadioWave/app-config.json"
+ },
+ "station_overrides": {
+  "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
+   "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
+  },
+  "asiafm 亞洲電台|TW": {
+   "favicon": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif"
+  },
+  "rb-5d6cfbe8-d086-472e-a92e-3338284671c4": {
+   "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
+  },
+  "megaton cafe radio|US": {
+   "favicon": "https://static.wixstatic.com/media/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/ccae7c_0dc62a27920d4e1d9b6037ce83c85517.gif"
+  },
+  "rb-19f6670a-7d9f-4c71-af22-c112f7fee450": {
+   "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
+  },
+  "cbs 파워라디오 [music fm]|KR": {
+   "favicon": "https://pic.qtfm.cn/2024/0524/20240524014731.gif"
+  },
+  "rb-372a700e-a815-432a-bc95-d6184bf3f7a6": {
+   "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
+  },
+  "radio din raat 93.6 fm|BD": {
+   "favicon": "https://radiodinraat.fm/wp-content/uploads/2018/03/Untitled-Up2.gif"
+  },
+  "rb-e312b524-5d95-4593-8908-d9443463e789": {
+   "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
+  },
+  "radio impetus 心动电台|CN": {
+   "favicon": "https://pic.qtfm.cn/2022/0921/20220921112337.gif"
+  },
+  "rb-c0206ab4-0bfd-401c-8248-62016ac010b0": {
+   "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
+  },
+  "raxies fm|CL": {
+   "favicon": "https://raxiesfm.neocities.org/FAVICON.gif"
+  },
+  "rb-6087afcf-b5bb-409b-8199-b41502def6bf": {
+   "favicon": "https://zamrock.net/img/favicon.gif"
+  },
+  "zamrock radio - mu relay|CH": {
+   "favicon": "https://zamrock.net/img/favicon.gif"
+  },
+  "rb-d46cb73d-11a2-46c0-a29a-e19f1bfd1562": {
+   "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+  },
+  "涞水县怀旧音乐广播895（hls）|CN": {
+   "favicon": "https://pic.qtfm.cn/2022/0115/20220115044123.gif"
+  },
+  "rb-6f8b706b-866c-4d14-ac07-b752d2e38b2d": {
+   "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+  },
+  "trove radio station|NG": {
+   "favicon": "https://od.lk/s/NjJfNTI0Mjg3NDVf/TroveRadioGif2.gif"
+  },
+  "rb-4528c6a1-3349-43a5-9371-4ee69f41623e": {
+   "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+  },
+  "ckff 104.1 \"drumbeat radio\" kipawa, qc|CA": {
+   "favicon": "https://drumbeatradio.ca/wp-content/uploads/2020/01/drumbeat-logo-animated-300px-1.gif"
+  },
+  "rb-8cddbb0c-73e6-4290-b52b-fdf391e8abef": {
+   "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+  },
+  "radyo tipiti|HT": {
+   "favicon": "https://tipiti.biz/site/wp-content/uploads/2019/10/favicon.gif"
+  },
+  "rb-2cc0119f-5ab4-4deb-9e6d-b27c950ef7b3": {
+   "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+  },
+  "bee 927 bohol|PH": {
+   "favicon": "https://bee927fmbohol.com/wp-content/uploads/2026/01/BeeLogoTrembleTrans.gif"
+  },
+  "rb-049d2bdb-4a3b-4c70-afbd-62d3a799b79d": {
+   "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+  },
+  "radio intiraymi del cusco 830 am|PE": {
+   "favicon": "http://radiointiraymi.com/images/cabecera1.gif"
+  },
+  "rb-903dd94b-5fa7-41b5-9d6a-21e144b98786": {
+   "favicon": "https://federalfm.com.uy/img/fachada.gif"
+  },
+  "federal fm 99.1|UY": {
+   "favicon": "https://federalfm.com.uy/img/fachada.gif"
+  },
+  "rb-4aac8516-6177-4eb6-afc1-a53ea41a5958": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "lele male|BG": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "rb-5e76d031-7a10-48de-b9ff-0043246c5e9c": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "radio lele male|BG": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png"
+  },
+  "rb-50bb6818-2c35-4956-a28c-25f4a0884ce7": {
+   "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+  },
+  "akademickie radio luz|PL": {
+   "favicon": "https://radioluz.pl/wp-content/themes/radio-luz/assets/icons/AppIcon_1024x1024.png?v=1"
+  },
+  "rb-abdea19d-6090-4ee3-a50a-1a519decd3bd": {
+   "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+  },
+  "4ever49radio|NL": {
+   "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
+  },
+  "rb-961b7325-0601-11e8-ae97-52543be04c81": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png"
+  },
+  ".977 80s|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png"
+  },
+  "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png"
+  },
+  ".977 hitz|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png"
+  },
+  "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__trance__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-18ab1514-a53b-4f44-936e-f8583a68b5aa": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__techno__ by rautemusik.fm|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-25ff1b4c-ffcb-4572-a561-9347e0e58c75": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__lounge__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png"
+  },
+  ".977 the mix|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png"
+  },
+  "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__club__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-6d83b863-e60e-4f50-9916-597f23ebf1ce": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__house__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-c87339e0-c556-4ed5-9ef2-4dd176cabbb0": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__90s__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-e73254fa-6601-4cef-8b62-4aec024634bb": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__goldies__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-0507b8b1-4a4d-42cd-872f-fd6f6c64712f": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "__80s__ by rautemusik (rm.fm)|DE": {
+   "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
+  },
+  "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png"
+  },
+  ".quran radio|AE": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png"
+  },
+  "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png"
+  },
+  ".beautiful recitation|BH": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png"
+  },
+  "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png"
+  },
+  ".شهر رمضان|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png"
+  },
+  "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png"
+  },
+  ".صور من حياة الصحابة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png"
+  },
+  "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png"
+  },
+  ".مختصر السيرة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png"
+  },
+  "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "’t is vloms|BE": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "'t is vloms|BE": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "t is vloms|BE": {
+   "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+  },
+  "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": {
+   "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+  },
+  "630 ched|CA": {
+   "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+  },
+  "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": {
+   "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
+  },
+  "91.9 prime radio kampala|UG": {
+   "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
+  },
+  "977 80s|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.png"
+  },
+  "977 hitz|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.png"
+  },
+  "977 the mix|US": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.png"
+  },
+  "quran radio|AE": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.png"
+  },
+  "beautiful recitation|BH": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.png"
+  },
+  "شهر رمضان|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.png"
+  },
+  "صور من حياة الصحابة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.png"
+  },
+  "مختصر السيرة|TN": {
+   "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.png"
+  }
+ },
+ "time_machine": {},
+ "ssb": {
+  "receivers": []
+ },
+ "sports": {
+  "refreshMinutes": 1,
+  "sources": [
+   "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/basketball/euroleague/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/basketball/fiba/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/racing/f1/scoreboard",
+   "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard"
+  ]
+ }
 }
