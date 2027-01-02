@@ -18,16 +18,19 @@ Output is compact (short keys) and capped per country so the file stays
 small enough for phones; the app falls back to the live Radio Browser
 mirrors for anything not in this file.
 """
+import base64
 import hashlib
 import html
 import json
 import os
 import math
 import re
+import struct
 import subprocess
 import sys
 import time
 import unicodedata
+import zlib
 import urllib.request
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, unquote, urlparse
@@ -88,6 +91,15 @@ def clean_name(name):
     n = " | ".join(parts)
     n = re.sub(r"^orf\s+", "", n, flags=re.I)
     n = re.sub(r"\s*[-–]\s*(hq|hd)$", "", n, flags=re.I).strip()
+    # Andrei 2027-01-02: decorative punctuation ("..:: CLUB MUSIC
+    # RADIO ::....:: ExYU POP-ROCK ::..", ".977 80s", "..87,5!.")
+    # truncates to identical-looking cards and hides the part that
+    # makes subchannels distinct. Strip decoration runs, keep words.
+    n = re.sub(r"[.:]{2,}", " – ", n)
+    n = re.sub(r"\s*[–—-]\s*(?=[–—-]\s*)", " ", n)
+    n = re.sub(r"^[^\w]+", "", n, flags=re.UNICODE)
+    n = re.sub(r"[^\w]+$", "", n, flags=re.UNICODE)
+    n = re.sub(r"\s+", " ", n).strip(" –—-")
     return n or str(name or "").strip()
 
 
@@ -97,11 +109,18 @@ DROP_TOKENS = {"hq", "hd", "uhd", "orf", "kbps", "mp3", "aac", "opus", "flac", "
 def canon_key(name):
     n = str(name or "").lower()
     n = n.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")
-    n = re.sub(r"[^a-z0-9]+", " ", norm_txt(n)).strip()
-    return " ".join(
-        t for t in n.split(" ")
-        if t and t not in DROP_TOKENS and not re.fullmatch(r"\d{2,3}k?", t)
-    )
+    # Decades in every spelling are one token: 70's / 70’s / '70s / 70s
+    # ("CLUB MUSIC RADIO 70s 80s 90s" vs "Club Music Radio - 70's
+    # 80's 90's" were two cards for one channel).
+    n = re.sub(r"['’`]", "", n)
+    # Keep non-Latin letters: Chinese/Russian/Arabic names used to
+    # canon to "" and could never merge with their own variants.
+    n = re.sub(r"[^\w]+", " ", norm_txt(n), flags=re.UNICODE).strip()
+    toks = [t for t in n.split(" ") if t and t not in DROP_TOKENS]
+    kept = [t for t in toks if not re.fullmatch(r"\d{2,3}k?", t)]
+    # A purely numeric name (357, 987) keeps its number: dropping it
+    # left an empty key and duplicate cards.
+    return " ".join(kept if kept else toks)
 
 
 def host(url):
@@ -306,6 +325,151 @@ def compact(r):
 
 
 
+# --- Duplicate auto-merge (Andrei 2027-01-02, server-side, no Play) ---
+# The raw dedupe merges by canonical raw name, but variants whose raw
+# names differ yet clean to the same display name ("BBC Radio 1" /
+# "BBC Radio One"-style rows, FIP, Chinese/Russian rows that used to
+# canon to "") survived as identical cards. This second pass runs on
+# the compact catalog every rebuild and merges, automatically:
+#   * same cleaned name + same country, when homepage/stream/favicon
+#     hosts agree or one side has no homepage (distinct same-name
+#     stations with different sites AND streams stay distinct), and
+#   * same stream identity (scheme/query/nocache/;stream mount
+#     ignored), whatever the name spelling.
+# Distinct subchannels (CLUB MUSIC RADIO – ExYU / – CRO HITS /
+# – TAMBURA) have different names and streams and stay separate;
+# their cleaned names now show the distinguishing part.
+def stream_key(url):
+    try:
+        u = urlparse(str(url or "").strip())
+    except ValueError:
+        return ""
+    h = (u.hostname or "").lower()
+    if not h:
+        return ""
+    port = u.port or 0
+    if port in (80, 443):
+        port = 0  # http/https twins of one stream are one station
+    path = re.sub(r"/+$", "", u.path or "")
+    if path.lower() in ("", "/;stream.mp3", "/;stream/1", "/;stream",
+                        "/stream", "/;"):
+        path = ""
+    # Keep meaningful query: proxy/platform streams carry the station
+    # identity there (?sid=, ?url=, ?uri=) and must never merge.
+    # Only cache-busters are dropped.
+    q = [(k, v) for k, v in parse_qs(u.query).items()
+         if k.lower() not in ("nocache", "_", "t", "timestamp",
+                              "cachebuster", "type")]
+    query = "&".join(f"{k}={','.join(sorted(v))}"
+                     for k, v in sorted(q))
+    return f"{h}:{port}{path.lower()}" + (f"?{query}" if query else "")
+
+
+def _compact_score(s):
+    sc = min(320, s.get("b") or 0)
+    if str(s.get("u") or "").lower().startswith("https:"):
+        sc += 10
+    if s.get("f") and "/img/gen/" not in s["f"]:
+        sc += 25
+    elif s.get("f"):
+        sc += 5
+    if s.get("p"):
+        sc += 15
+    sc += min(30, math.log10(1 + (s.get("k") or 0)) * 8)
+    sc += min(20, math.log10(1 + (s.get("v") or 0)) * 6)
+    return sc
+
+
+def _merge_compact(dst, src):
+    alts = [u for u in [dst.get("a")] + list(dst.get("e") or []) if u]
+    for u in [src.get("u"), src.get("a")] + list(src.get("e") or []):
+        u = (u or "").strip()
+        if u and u != dst.get("u") and u not in alts and len(alts) < 6:
+            alts.append(u)
+    if alts:
+        dst["a"] = alts[0]
+        dst["e"] = alts[:6]
+    for field in ("f", "p", "t", "l", "y", "x", "b", "h"):
+        if not dst.get(field) and src.get(field):
+            dst[field] = src[field]
+    # A real logo beats a generated wordmark.
+    if ("/img/gen/" in (dst.get("f") or "")
+            and src.get("f") and "/img/gen/" not in src["f"]):
+        dst["f"] = src["f"]
+    dst["k"] = max(dst.get("k") or 0, src.get("k") or 0)
+    dst["v"] = max(dst.get("v") or 0, src.get("v") or 0)
+    return dst
+
+
+def _home_root(s):
+    """Homepage root domain, or '' for platform/redirect homepages
+    (zeno.fm, facebook, google.com/url?...) that say nothing about
+    which station this is."""
+    p = str(s.get("p") or "")
+    h = host(p)
+    if h == "google.com":
+        target = (parse_qs(urlparse(p).query).get("url") or [""])[0]
+        h = host(target)
+    if not h or root_host(h) in FAVICON_PLATFORM_ROOTS \
+            or root_host(h) in ("facebook.com", "instagram.com",
+                                "youtube.com", "google.com"):
+        return ""
+    return root_host(h)
+
+
+def merge_duplicates(stations):
+    groups, by_name, by_stream = [], {}, {}
+    merged = 0
+    for s in stations:
+        key = canon_key(s.get("n"))
+        name_key = (key, (s.get("c") or "").upper()) if len(key) > 1 else None
+        skey = stream_key(s.get("u"))
+        group = by_stream.get(skey) if skey else None
+        if group is not None:
+            # A wrong alternate-stream entry must not hijack a
+            # different station: same stream but different name and
+            # different home sites stays a separate card.
+            a = group["best"]
+            if (canon_key(a.get("n")) != key and _home_root(a)
+                    and _home_root(s)
+                    and _home_root(a) != _home_root(s)):
+                group = None
+        if group is None and name_key:
+            for cand in by_name.get(name_key, []):
+                a = cand["best"]
+                home_a, home_b = _home_root(a), _home_root(s)
+                stream_a, stream_b = host(a.get("u")), host(s.get("u"))
+                if (not home_a or not home_b or home_a == home_b
+                        or (stream_a and stream_a == stream_b
+                            and root_host(stream_a)
+                            not in FAVICON_PLATFORM_ROOTS)
+                        or (a.get("f") and a["f"] == s.get("f")
+                            and "/img/gen/" not in a["f"])):
+                    group = cand
+                    break
+        if group is None:
+            group = {"best": s}
+            groups.append(group)
+        if name_key and group not in by_name.get(name_key, []):
+            by_name.setdefault(name_key, []).append(group)
+        if group["best"] is not s:
+            merged += 1
+            cur = group["best"]
+            if _compact_score(s) > _compact_score(cur):
+                group["best"] = _merge_compact(dict(s), cur)
+            else:
+                group["best"] = _merge_compact(cur, s)
+        if skey:
+            by_stream[skey] = group
+        for alt in [s.get("a")] + list(s.get("e") or []):
+            ak = stream_key(alt)
+            if ak:
+                by_stream.setdefault(ak, group)
+    if merged:
+        print(f"duplicate stations auto-merged: {merged}")
+    return [g["best"] for g in groups]
+
+
 # --- Generic-logo auto-fix (Andrei 2027-01-02, server-side, no Play) ---
 # Some catalog "logos" are not the station's artwork at all: a favicon
 # service asked for a public suffix (favicon.im/co.ug) or a streaming
@@ -327,6 +491,12 @@ KNOWN_REAL_LOGOS = {
     "0b4b5555-2525-4c1d-9854-51fa9e6e95a5":
         "https://globalnews.ca/wp-content/uploads/2021/01/"
         "630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg",
+    # Lele Male: real logo, PNG extracted from img/lele-male.svg by
+    # publish_lele_png() (the SVG itself is rejected on the phone).
+    "4aac8516-6177-4eb6-afc1-a53ea41a5958":
+        "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png",
+    "5e76d031-7a10-48de-b9ff-0043246c5e9c":
+        "https://cirsteaandrei86-pixel.github.io/RadioWave/img/lele-male.png",
 }
 FAVICON_PLATFORM_ROOTS = {
     "streamguys1.com", "streamguys.com", "radioking.com", "zenolive.com",
@@ -423,44 +593,160 @@ WORDMARK_PALETTES = [
 ]
 
 
-def wordmark_svg(name, uuid):
+# Wordmarks are PNG, never SVG (Andrei 2027-01-02: ".977" initials
+# still on Samsung). The app validates logos natively with
+# BitmapFactory, which cannot decode SVG and reports it "blank", so
+# every generated SVG wordmark was rejected on the phone and the
+# coloured initials stayed. A PNG decodes, validates and shows.
+# Pure-stdlib rasteriser (no Pillow in Actions): solid palette
+# background, radio arcs, station name in a 5x7 bitmap font.
+_FONT_5X7 = {
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "B": ("11110", "10001", "10001", "11110", "10001", "10001", "11110"),
+    "C": ("01110", "10001", "10000", "10000", "10000", "10001", "01110"),
+    "D": ("11100", "10010", "10001", "10001", "10001", "10010", "11100"),
+    "E": ("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+    "F": ("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
+    "G": ("01110", "10001", "10000", "10111", "10001", "10001", "01111"),
+    "H": ("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
+    "I": ("01110", "00100", "00100", "00100", "00100", "00100", "01110"),
+    "J": ("00111", "00010", "00010", "00010", "00010", "10010", "01100"),
+    "K": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
+    "L": ("10000", "10000", "10000", "10000", "10000", "10000", "11111"),
+    "M": ("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
+    "N": ("10001", "11001", "10101", "10011", "10001", "10001", "10001"),
+    "O": ("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "P": ("11110", "10001", "10001", "11110", "10000", "10000", "10000"),
+    "Q": ("01110", "10001", "10001", "10001", "10101", "10010", "01101"),
+    "R": ("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
+    "S": ("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
+    "T": ("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
+    "U": ("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+    "V": ("10001", "10001", "10001", "10001", "10001", "01010", "00100"),
+    "W": ("10001", "10001", "10001", "10101", "10101", "10101", "01010"),
+    "X": ("10001", "01010", "00100", "00100", "00100", "01010", "10001"),
+    "Y": ("10001", "01010", "00100", "00100", "00100", "00100", "00100"),
+    "Z": ("11111", "00001", "00010", "00100", "01000", "10000", "11111"),
+    "0": ("01110", "10001", "10011", "10101", "11001", "10001", "01110"),
+    "1": ("00100", "01100", "00100", "00100", "00100", "00100", "01110"),
+    "2": ("01110", "10001", "00001", "00110", "01000", "10000", "11111"),
+    "3": ("01110", "10001", "00001", "00110", "00001", "10001", "01110"),
+    "4": ("00010", "00110", "01010", "10010", "11111", "00010", "00010"),
+    "5": ("11111", "10000", "11110", "00001", "00001", "10001", "01110"),
+    "6": ("00110", "01000", "10000", "11110", "10001", "10001", "01110"),
+    "7": ("11111", "00001", "00010", "00100", "01000", "01000", "01000"),
+    "8": ("01110", "10001", "10001", "01110", "10001", "10001", "01110"),
+    "9": ("01110", "10001", "10001", "01111", "00001", "00010", "01100"),
+    " ": ("00000",) * 7,
+    "-": ("00000", "00000", "00000", "01110", "00000", "00000", "00000"),
+    "&": ("01100", "10010", "10100", "01000", "10101", "10010", "01101"),
+    ".": ("00000", "00000", "00000", "00000", "00000", "01100", "01100"),
+    "'": ("00100", "00100", "01000", "00000", "00000", "00000", "00000"),
+    "+": ("00000", "00100", "00100", "01110", "00100", "00100", "00000"),
+    "/": ("00001", "00010", "00010", "00100", "01000", "01000", "10000"),
+}
+
+
+def _hex_rgb(h):
+    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def _png_bytes(width, height, rows):
+    def chunk(tag, data):
+        body = tag + data
+        return (struct.pack(">I", len(data)) + body
+                + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF))
+    raw = b"".join(b"\x00" + row for row in rows)
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height,
+                                         8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw, 9))
+            + chunk(b"IEND", b""))
+
+
+_WORDMARK_TEMPLATES = {}
+
+
+def _wordmark_template(dark, light):
+    key = (dark, light)
+    if key in _WORDMARK_TEMPLATES:
+        return _WORDMARK_TEMPLATES[key]
+    bg, accent = _hex_rgb(dark), _hex_rgb(light)
+    size = 256
+    rows = [bytearray(bytes(bg) * size) for _ in range(size)]
+    cx, cy = size // 2, 62
+    for y in range(cy + 14):
+        for x in range(size):
+            d = math.hypot(x - cx, y - cy)
+            if d <= 13 or (30 <= d <= 37 and y <= cy) \
+                    or (52 <= d <= 58 and y <= cy):
+                rows[y][x * 3:x * 3 + 3] = bytes(accent)
+    _WORDMARK_TEMPLATES[key] = rows
+    return rows
+
+
+def wordmark_png(name, uuid):
     digest = hashlib.md5(str(uuid).encode()).digest()
     dark, light = WORDMARK_PALETTES[digest[0] % len(WORDMARK_PALETTES)]
-    words = str(name or "Radio").strip().split() or ["Radio"]
+    text = norm_txt(str(name or "Radio")).upper()
+    text = "".join(c if c in _FONT_5X7 else " " for c in text)
+    words = [w for w in text.split() if w] or ["RADIO"]
     lines, cur = [], ""
     for w in words:
-        if cur and len(cur) + 1 + len(w) > 14 and len(lines) < 2:
+        if cur and len(cur) + 1 + len(w) > 12 and len(lines) < 2:
             lines.append(cur)
-            cur = w
+            cur = w[:12]
         else:
-            cur = (cur + " " + w).strip()
+            cur = (cur + " " + w).strip()[:12]
     if cur:
         lines.append(cur)
     lines = lines[:3]
+    size = 256
+    rows = [bytearray(r) for r in _wordmark_template(dark, light)]
+    fg = bytes((255, 255, 255))
     longest = max(len(x) for x in lines)
-    size = 64 if longest <= 9 else 52 if longest <= 12 else 42
-    start_y = 256 - (len(lines) - 1) * 32
-    tspans = "".join(
-        f'<tspan x="256" y="{start_y + i * 64}">{html.escape(line)}</tspan>'
-        for i, line in enumerate(lines))
-    return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '
-        'viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" '
-        f'x2="1" y2="1"><stop offset="0" stop-color="{dark}"/>'
-        f'<stop offset="1" stop-color="{light}"/></linearGradient></defs>'
-        '<rect width="512" height="512" rx="96" fill="url(#g)"/>'
-        '<circle cx="256" cy="118" r="34" fill="none" stroke="#ffffff" '
-        'stroke-opacity=".85" stroke-width="10"/>'
-        '<path d="M196 82a86 86 0 0 1 120 0M172 58a120 120 0 0 1 168 0" '
-        'fill="none" stroke="#ffffff" stroke-opacity=".55" '
-        'stroke-width="10" stroke-linecap="round"/>'
-        f'<text font-family="Arial,Helvetica,sans-serif" font-size="{size}" '
-        f'font-weight="800" fill="#ffffff" text-anchor="middle">{tspans}'
-        '</text></svg>')
+    scale = max(2, min(6, (size - 32) // (longest * 6)))
+    line_h = 7 * scale + 14
+    y0 = 128 + (3 - len(lines)) * line_h // 2
+    for li, line in enumerate(lines):
+        w = len(line) * 6 * scale - scale
+        x0 = (size - w) // 2
+        for ci, ch in enumerate(line):
+            glyph = _FONT_5X7.get(ch, _FONT_5X7[" "])
+            for gy, row in enumerate(glyph):
+                for gx, bit in enumerate(row):
+                    if bit != "1":
+                        continue
+                    xx = x0 + (ci * 6 + gx) * scale
+                    yy = y0 + li * line_h + gy * scale
+                    seg = fg * scale
+                    for dy in range(scale):
+                        if 0 <= yy + dy < size and 0 <= xx < size:
+                            rows[yy + dy][xx * 3:(xx + scale) * 3] = seg
+    return _png_bytes(size, size, [bytes(r) for r in rows])
+
+
+def _write_if_changed(path, data):
+    try:
+        with open(path, "rb") as fh:
+            if fh.read() == data:
+                return
+    except OSError:
+        pass
+    with open(path, "wb") as fh:
+        fh.write(data)
 
 
 def fix_generic_logos(stations):
-    """Swap every generic logo for a hosted wordmark, automatically."""
+    """Swap every generic/SVG logo for a hosted PNG wordmark.
+
+    SVG and ICO logos are included: the app's native logo check
+    cannot decode them and rejects them as blank, which is exactly
+    the initials Andrei kept seeing (.977, Quran, beautiful
+    recitation). A non-generated SVG/ICO with a homepage becomes
+    that site's favicon-service PNG instead, so the app can still
+    discover the station's real icon from its homepage.
+    """
     shared = {}
     for s in stations:
         shared.setdefault(s.get("f") or "", []).append(s)
@@ -468,7 +754,13 @@ def fix_generic_logos(stations):
                            "..", "img", "gen")
     fixed = {}
     for s in stations:
+        fav = (s.get("f") or "").strip()
+        fav_path = fav.split("?")[0].lower()
         reason = generic_logo_reason(s, shared)
+        if not reason and "/img/gen/" in fav and fav_path.endswith(".svg"):
+            reason = "gen-svg-to-png"
+        if not reason and fav_path.endswith((".svg", ".ico")):
+            reason = "svg-ico-logo"
         if not reason:
             continue
         fixed[reason] = fixed.get(reason, 0) + 1
@@ -476,21 +768,33 @@ def fix_generic_logos(stations):
         if real:
             s["f"] = real
             continue
+        if reason == "svg-ico-logo" and s.get("p") and host(s["p"]):
+            s["f"] = ("https://www.google.com/s2/favicons?domain="
+                      + host(s["p"]) + "&sz=128")
+            continue
         os.makedirs(gen_dir, exist_ok=True)
-        path = os.path.join(gen_dir, s["i"] + ".svg")
-        svg = wordmark_svg(s.get("n"), s["i"])
-        try:
-            with open(path, encoding="utf-8") as fh:
-                current = fh.read()
-        except OSError:
-            current = None
-        if current != svg:
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(svg)
-        s["f"] = GEN_BASE + s["i"] + ".svg"
+        _write_if_changed(os.path.join(gen_dir, s["i"] + ".png"),
+                          wordmark_png(s.get("n"), s["i"]))
+        s["f"] = GEN_BASE + s["i"] + ".png"
     if fixed:
         print(f"generic logos auto-fixed: {sum(fixed.values())} {fixed}")
     return stations
+
+
+def publish_lele_png():
+    """img/lele-male.svg embeds a PNG; the app rejects SVG logos, so
+    publish the embedded PNG next to it for the config override."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    try:
+        with open(os.path.join(root, "img", "lele-male.svg"),
+                  encoding="utf-8") as fh:
+            m = re.search(r"data:image/png;base64,([A-Za-z0-9+/=]+)",
+                          fh.read())
+        if m:
+            _write_if_changed(os.path.join(root, "img", "lele-male.png"),
+                              base64.b64decode(m.group(1)))
+    except OSError:
+        pass
 
 
 def publish_catalog_and_wordmarks():
@@ -504,8 +808,8 @@ def publish_catalog_and_wordmarks():
     if not os.environ.get("GITHUB_ACTIONS"):
         return
     try:
-        subprocess.run(["git", "add", "catalog.json", "img/gen"],
-                       check=True)
+        subprocess.run(["git", "add", "catalog.json", "img/gen",
+                        "img/lele-male.png"], check=True)
         staged = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if staged.returncode == 0:
             return
@@ -569,7 +873,9 @@ def main():
     before = len(stations)
     stations = [s for s in stations if not is_rautemusik(s)]
     print(f"removed {before - len(stations)} rautemusik stations")
+    stations = merge_duplicates(stations)
     stations = fix_generic_logos(stations)
+    publish_lele_png()
     payload = {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "Radio Browser (hidebroken), cleaned + deduped by RadioWave",
