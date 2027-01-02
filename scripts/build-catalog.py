@@ -1473,7 +1473,7 @@ def update_pool_logo_overrides(stations, rows):
     # Slim the served config (phone downloads/parses it on a
     # timer; size is touch lag): tracking state out, duplicate
     # station_overrides copy out (app reads stationOverrides).
-    slimmed = 0
+    slimmed = prune_station_overrides(config)
     for dead in ("_autoCompareLogoIds", "station_overrides"):
         if dead in config:
             del config[dead]
@@ -1486,7 +1486,7 @@ def update_pool_logo_overrides(stations, rows):
         print(f"pool logo state not saved: {exc}")
     if changed or slimmed:
         with open(config_path, "w", encoding="utf-8") as fh:
-            json.dump(config, fh, ensure_ascii=False, indent=1)
+            json.dump(config, fh, ensure_ascii=False, separators=(",", ":"))
             fh.write("\n")
     print(f"pool logo overrides: {len(auto_now)} pinned, "
           f"{changed} changed, config slimmed {slimmed}")
@@ -1559,6 +1559,55 @@ def sync_to_latest_main():
     os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)])
 
 
+def slim_station(s):
+    """Phone payload copy (Andrei 2027-01-02: app freezes).
+
+    The internal row keeps homepage/codec for dedupe, health and
+    logo work, but the served catalog drops them: every station
+    already carries verified artwork in "f", and "p" only fed
+    extra homepage-icon candidates per card (generic arrows +
+    network tries) and logo-discovery page fetches on the phone.
+    "x" (codec) is never displayed. Zero clicks/votes are the
+    app default. ~12% smaller JSON to download/parse/map.
+    """
+    out = {k: v for k, v in s.items() if k not in ("p", "x")}
+    if not out.get("k"):
+        out.pop("k", None)
+    if not out.get("v"):
+        out.pop("v", None)
+    return out
+
+
+def prune_station_overrides(config):
+    """Drop stationOverrides the app cannot use / already has.
+
+    mapCatalogStation reads only url/favicon/homepage; a favicon
+    identical to the logoOverrides entry for the same key and
+    logo-only entries are dead weight in the config the phone
+    downloads, parses and saves to localStorage on a timer.
+    """
+    so = config.get("stationOverrides")
+    if not isinstance(so, dict):
+        return 0
+    lo = config.get("logoOverrides") or {}
+    kept = {}
+    for key, val in so.items():
+        if not isinstance(val, dict):
+            continue
+        entry = {k: val[k] for k in ("url", "favicon", "homepage")
+                 if val.get(k)}
+        if entry.get("favicon") and lo.get(key) == entry["favicon"]:
+            del entry["favicon"]
+        if entry:
+            kept[key] = entry
+    removed = len(so) - len(kept)
+    if kept:
+        config["stationOverrides"] = kept
+    else:
+        config.pop("stationOverrides", None)
+    return removed
+
+
 def main():
     sync_to_latest_main()
     started = time.time()
@@ -1597,7 +1646,7 @@ def main():
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": "Radio Browser (hidebroken), cleaned + deduped by RadioWave",
         "count": len(stations),
-        "stations": stations,
+        "stations": [slim_station(s) for s in stations],
     }
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
