@@ -592,6 +592,18 @@ FAVICON_PLATFORM_ROOTS = {
     "musicradio.com", "serverroom.us", "my-control-panel.com", "iono.fm",
     "surfernetwork.com", "addrad.io", "leanstream.co", "awr.live",
 }
+# v263: white logo on transparency, invisible on the app's white
+# artwork background (Andrei Samsung screenshot 2027-01-02: Heart
+# 70's Time Machine card blank). Catalog logo becomes the hosted
+# wordmark and pool pinning must not re-host the white favicon.
+# The app also shows white logos on a dark background (v263), but
+# older installed versions need the wordmark to see anything.
+WHITE_LOGO_UUIDS = {
+    "702a65d7-3fec-405d-b224-b6c47b87c407",  # Heart 70's (GB)
+}
+WHITE_LOGO_URLS = {
+    "https://www.heart.co.uk/assets_v4r/heart/img/favicon-196x196.png",
+}
 PLATFORM_EXACT_LOGOS = {
     "https://laut.fm/assets/images/touch-icons/apple-touch-icon.png",
     "https://zeno.fm/apple-touch-icon.png",
@@ -602,7 +614,8 @@ GENERIC_BAD_PAT = re.compile(
     r"(placeholder|no[-_ ]?image|noimage|no[-_ ]?logo|nologo|"
     r"generic[-_ ]?(logo|image|icon|station|radio|arrow)|"
     r"grey[-_ ]?arrow|gray[-_ ]?arrow|missing[-_ ]?(logo|image)|"
-    r"og-default|default[-_ ](logo|image|icon|avatar|station|radio)\.)",
+    r"og-default|default[-_ ](logo|image|icon|avatar|station|radio)\.|"
+    r"track-placeholders?/|/placeholders?/)",
     re.I)
 
 
@@ -642,6 +655,8 @@ def generic_logo_reason(station, shared):
         return None
     if station.get("i") in KNOWN_REAL_LOGOS:
         return "known-real"
+    if station.get("i") in WHITE_LOGO_UUIDS or fav in WHITE_LOGO_URLS:
+        return "white-on-transparent"
     if host(fav).endswith("favicon.im"):
         # favicon.im answers a grey disc/arrow SVG for domains with
         # no icon of their own (play.easy.radio, co.ug, ...); the
@@ -1494,6 +1509,110 @@ def _image_kind_dims(data):
     return None, 0, 0
 
 
+def _png_blank_or_white(data):
+    """True when a PNG decodes to blank / white-shape / solid
+    pixels (invisible on the app's white artwork background).
+    Pure-stdlib decoder for common 8-bit PNGs; unknown formats
+    return False (keep), never guess. v263 server audit: pool
+    artwork was validated by magic bytes + size only, so a
+    white/transparent favicon could be hosted as validated."""
+    try:
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            return False
+        import zlib as _zlib
+        pos, idat, plte, trns = 8, b"", None, None
+        w = h = depth = ctype = interlace = 0
+        while pos + 8 <= len(data):
+            ln = int.from_bytes(data[pos:pos + 4], "big")
+            typ = data[pos + 4:pos + 8]
+            chunk = data[pos + 8:pos + 8 + ln]
+            if typ == b"IHDR" and ln >= 13:
+                w = int.from_bytes(chunk[0:4], "big")
+                h = int.from_bytes(chunk[4:8], "big")
+                depth, ctype, interlace = chunk[8], chunk[9], chunk[12]
+            elif typ == b"PLTE":
+                plte = chunk
+            elif typ == b"tRNS":
+                trns = chunk
+            elif typ == b"IDAT":
+                idat += chunk
+            elif typ == b"IEND":
+                break
+            pos += 12 + ln
+        if depth != 8 or interlace or not w or not h or w > 4096 or h > 4096:
+            return False
+        ch = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}.get(ctype)
+        if not ch:
+            return False
+        raw = _zlib.decompress(idat)
+        stride = w * ch
+        if len(raw) < h * (stride + 1):
+            return False
+        # Sample a 32x32 grid, unfiltering rows as needed.
+        rows = []
+        prev = bytearray(stride)
+        off = 0
+        for _y in range(h):
+            ft = raw[off]; off += 1
+            line = bytearray(raw[off:off + stride]); off += stride
+            if ft == 1:
+                for i in range(ch, stride):
+                    line[i] = (line[i] + line[i - ch]) & 0xFF
+            elif ft == 2:
+                for i in range(stride):
+                    line[i] = (line[i] + prev[i]) & 0xFF
+            elif ft == 3:
+                for i in range(stride):
+                    a = line[i - ch] if i >= ch else 0
+                    line[i] = (line[i] + ((a + prev[i]) >> 1)) & 0xFF
+            elif ft == 4:
+                for i in range(stride):
+                    a = line[i - ch] if i >= ch else 0
+                    b = prev[i]
+                    c = prev[i - ch] if i >= ch else 0
+                    pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                    pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
+                    line[i] = (line[i] + pr) & 0xFF
+            rows.append(bytes(line)); prev = line
+        opaque = white = 0
+        colors = {}
+        for sy in range(32):
+            row = rows[min(h - 1, sy * h // 32)]
+            for sx in range(32):
+                x = min(w - 1, sx * w // 32)
+                px = row[x * ch:(x + 1) * ch]
+                if ctype == 6:
+                    r, g, b, a = px
+                elif ctype == 2:
+                    r, g, b, a = px[0], px[1], px[2], 255
+                elif ctype == 4:
+                    r = g = b = px[0]; a = px[1]
+                elif ctype == 0:
+                    r = g = b = px[0]; a = 255
+                else:  # palette
+                    idx = px[0]
+                    if not plte or idx * 3 + 2 >= len(plte):
+                        continue
+                    r, g, b = plte[idx * 3:idx * 3 + 3]
+                    a = trns[idx] if trns and idx < len(trns) else 255
+                if a < 16:
+                    continue
+                opaque += 1
+                if r > 242 and g > 242 and b > 242:
+                    white += 1
+                k = (r >> 4, g >> 4, b >> 4)
+                colors[k] = colors.get(k, 0) + 1
+        if opaque < 20:
+            return True
+        if white > opaque * 0.90:
+            return True
+        if opaque > 900 and colors and max(colors.values()) > opaque * 0.995:
+            return True  # full-frame solid colour, no logo shape
+        return False
+    except Exception:
+        return False
+
+
 def _fetch_artwork(url):
     """Download a logo candidate; https twin first for http URLs.
     Returns (bytes, ext, width, height) or None when dead, not an
@@ -1521,6 +1640,8 @@ def _fetch_artwork(url):
         ext, w, h = _image_kind_dims(data)
         if not ext or max(w, h) < 48:
             return None
+        if ext == "png" and _png_blank_or_white(data):
+            return None  # blank/white/solid: wordmark instead
         if len(data) > 320000:
             return ("keep", ext, w, h) if ext == "gif" else None
         if len(data) > 200000 or max(w, h) > 2600:
@@ -1536,6 +1657,13 @@ def _hosted_pool_artwork(row, artwork, gen_dir, pool_dir, art_state):
     else hosted wordmark. Cached by source URL in art_state so a
     30-minute rebuild does not re-download every pool logo."""
     uuid = row.get("stationuuid") or ""
+    if uuid in WHITE_LOGO_UUIDS or artwork in WHITE_LOGO_URLS:
+        os.makedirs(gen_dir, exist_ok=True)
+        _write_if_changed(os.path.join(gen_dir, uuid + ".png"),
+                          wordmark_png(clean_name(row.get("name")), uuid))
+        art_state[uuid] = {"src": artwork,
+                           "pin": GEN_BASE + uuid + ".png"}
+        return GEN_BASE + uuid + ".png"
     if artwork.startswith(HOSTED_BASE):
         return artwork
     cached = art_state.get(uuid) or {}
@@ -1582,8 +1710,8 @@ def update_pool_logo_overrides(stations, rows):
     country plus runners-up, EVERY one pinned (a non-at-risk
     external logo still showed initials while the phone waited
     for its native blank-check verdict); Time = decade tags,
-    votes, the at-risk ones pinned (Greatest Hits Radio demoted
-    jpg, Easy 70s platform upload). Pins point at hosted artwork
+    votes, EVERY top-30/decade pinned too (v260: Heart 70's
+    showed HS initials on Samsung). Pins point at hosted artwork
     (img/pool copy of the real logo, else img/gen wordmark), so
     they load from our CDN with CORS and clear the initials at
     once. Tracking state lives in scripts/pool-logo-state.json
@@ -1670,9 +1798,46 @@ def update_pool_logo_overrides(stations, rows):
             sc += math.log10(1 + (r.get("clickcount") or 0))
             pool.append((sc, r))
         pool.sort(key=lambda x: -x[0])
+        # v260 (Andrei Samsung video): pin EVERY Time pool
+        # station, not only at-risk ones. Heart 70's favicon
+        # looked safe here, but on the phone its logo chain
+        # exhausted and initials (HS) showed; external logos
+        # also wait for a native blank-check verdict. Hosted
+        # artwork loads fast with CORS, like Compare.
         for _sc, r in pool[:30]:
-            if _logo_at_risk(r, by_uuid):
-                pin(r)
+            pin(r)
+    for r in live:
+        if r.get("stationuuid") in WHITE_LOGO_UUIDS:
+            pin(r)
+    # v263: the app Time pool comes from OUR catalog top-18/decade
+    # (rwTimePoolsFromCatalog), which only overlapped the RB
+    # top-30 pin set 33/87 -- Heart 70's (#5 catalog 1970s) had
+    # no pin and showed blank. Pin the catalog pool too, same
+    # admission/score as the app.
+    for dec in (1970, 1980, 1990, 2000, 2010):
+        pool = []
+        seen_keys = set()
+        for st in stations:
+            if not st.get("i") or not st.get("u") or not st.get("f"):
+                continue
+            tags = [str(t).lower() for t in (st.get("t") or [])]
+            if any(t in _DECADE_BAD_TAGS for t in tags):
+                continue
+            admit, base = _time_decade_verdict(st.get("n"), tags, dec)
+            if not admit:
+                continue
+            key = re.sub(r"[^a-z0-9]+", " ",
+                         (st.get("n") or "").lower()).strip()
+            if not key or key in seen_keys:
+                continue
+            seen_keys.add(key)
+            sc = base + math.log10(1 + (st.get("v") or 0)) * 4 \
+                + math.log10(1 + (st.get("k") or 0))
+            pool.append((sc, st))
+        pool.sort(key=lambda x: -x[0])
+        for _sc, st in pool[:18]:
+            pin({"stationuuid": st["i"], "name": st.get("n"),
+                 "favicon": st.get("f"), "homepage": st.get("p")})
     # Resolve hosted artwork in parallel (logo downloads are the
     # slow part; cached sources skip the network entirely).
     artwork_by_uuid = {uuid: _pool_artwork(row, by_uuid, gen_dir)
