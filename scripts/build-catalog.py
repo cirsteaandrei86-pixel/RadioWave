@@ -1294,19 +1294,36 @@ def filter_broken_streams(stations):
     return kept
 
 
-# --- Compare must show 3 stations (Andrei 2027-01-02) ---
+# --- Compare must show 3 stations, with logos (Andrei 2027-01-02) ---
 # Compare picks 3 stations from 3 countries, then the app's
 # hide-without-logo filter can silently drop one whose raw Radio
 # Browser favicon is missing/generic, leaving 2 cards and no
-# backfill. Server-side guarantee for the likely pool: pin the
-# catalog artwork (real logo or hosted wordmark) as a logoOverride
-# for the top station per country in each Compare genre, so the
-# filter never drops a picked station for its logo. Maintained
-# automatically here; entries are tracked in _autoCompareLogoIds
-# so stale ones are pruned and manual overrides are never touched.
+# backfill. Pinning the catalog artwork fixed the count, but the
+# cards still showed initials (FM4, Hitradio O3, City Jazz...):
+# a pin pointing at the station's own external logo is slow to
+# clear the initials placeholder, because most logo hosts send
+# no CORS header, so the app cannot blank-check the image in
+# JS and must re-download it natively for a verdict (capped
+# concurrency), and some pinned logos are dead (Fun Radio Chill
+# proxy 400), plain http (RMF FM) or huge (2500px / 147KB).
+# So every Compare pick/runner-up is now pinned to artwork
+# hosted on our own Pages site (CORS *, CDN, small): a validated
+# copy of the real logo when it downloads as a sane image, else
+# the hosted wordmark. Hosted artwork validates in JS the moment
+# it loads, so initials clear at once. Maintained automatically
+# here on every rebuild; stale pins/files are pruned and manual
+# overrides (different from the catalog artwork) are never
+# touched. The config version is deliberately NOT bumped: a
+# bump purges every logo cache and forces a full catalog
+# download on the phone, which is what froze the app and
+# brought the initials back in the first place.
 COMPARE_GENRES = ("pop", "rock", "jazz", "news", "dance")
 POOL_STATE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                "pool-logo-state.json")
+POOL_ART_STATE_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "pool-art-state.json")
+POOL_BASE = "https://cirsteaandrei86-pixel.github.io/RadioWave/img/pool/"
+HOSTED_BASE = "https://cirsteaandrei86-pixel.github.io/RadioWave/"
 
 
 def _pool_artwork(row, by_uuid, gen_dir):
@@ -1359,6 +1376,124 @@ def _logo_at_risk(row, by_uuid):
     return False
 
 
+def _image_kind_dims(data):
+    """(extension, width, height) from magic bytes, pure Python.
+    (None, 0, 0) when the bytes are not a PNG/JPEG/GIF/WebP the
+    phone can decode (SVG/ICO are rejected natively as blank)."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return "png", w, h
+    if data[:6] in (b"GIF87a", b"GIF89a") and len(data) >= 10:
+        w, h = struct.unpack("<HH", data[6:10])
+        return "gif", w, h
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return "jpg", w, h
+            if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            seg = struct.unpack(">H", data[i + 2:i + 4])[0]
+            if seg < 2:
+                break
+            i += 2 + seg
+        return "jpg", 0, 0
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and len(data) >= 30:
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return "webp", w, h
+        if chunk == b"VP8L" and len(data) >= 25:
+            bits = int.from_bytes(data[21:25], "little")
+            return "webp", 1 + (bits & 0x3FFF), 1 + ((bits >> 14) & 0x3FFF)
+        if chunk == b"VP8 " and len(data) >= 30:
+            w = struct.unpack("<H", data[26:28])[0] & 0x3FFF
+            h = struct.unpack("<H", data[28:30])[0] & 0x3FFF
+            return "webp", w, h
+        return "webp", 0, 0
+    return None, 0, 0
+
+
+def _fetch_artwork(url):
+    """Download a logo candidate; https twin first for http URLs.
+    Returns (bytes, ext, width, height) or None when dead, not an
+    image, tiny (app skips <=32px / <48px logos -> initials), or
+    huge (slow download + decode on the phone -> initials)."""
+    tries = []
+    clean = url.split("#")[0]
+    if clean.lower().startswith("http://"):
+        tries.append("https://" + clean[7:])
+    tries.append(clean)
+    for target in tries:
+        try:
+            req = urllib.request.Request(target, headers={
+                "User-Agent": "Mozilla/5.0 (Linux; Android 14) "
+                              "AppleWebKit/537.36 Chrome/120 "
+                              "Mobile Safari/537.36",
+                "Accept": "image/png,image/jpeg,image/gif,"
+                          "image/webp,*/*"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                if resp.status != 200:
+                    continue
+                data = resp.read(320001)
+        except Exception:
+            continue
+        ext, w, h = _image_kind_dims(data)
+        if not ext or max(w, h) < 48:
+            return None
+        if len(data) > 320000:
+            return ("keep", ext, w, h) if ext == "gif" else None
+        if len(data) > 200000 or max(w, h) > 2600:
+            # Animated logos keep their external URL: a wordmark
+            # would kill the animation Andrei asked to preserve.
+            return ("keep", ext, w, h) if ext == "gif" else None
+        return data, ext, w, h
+    return None
+
+
+def _hosted_pool_artwork(row, artwork, gen_dir, pool_dir, art_state):
+    """Pin URL for a pool station: hosted copy of the real logo,
+    else hosted wordmark. Cached by source URL in art_state so a
+    30-minute rebuild does not re-download every pool logo."""
+    uuid = row.get("stationuuid") or ""
+    if artwork.startswith(HOSTED_BASE):
+        return artwork
+    cached = art_state.get(uuid) or {}
+    if cached.get("src") == artwork and cached.get("pin"):
+        pin = cached["pin"]
+        if pin.startswith(POOL_BASE):
+            name = pin[len(POOL_BASE):]
+            if os.path.exists(os.path.join(pool_dir, name)):
+                return pin
+        elif pin.startswith(GEN_BASE):
+            if os.path.exists(os.path.join(gen_dir, uuid + ".png")):
+                return pin
+        else:
+            return pin  # kept external animated logo, still valid
+    fetched = _fetch_artwork(artwork)
+    if fetched and fetched[0] == "keep":
+        pin = artwork
+    elif fetched:
+        data, ext = fetched[0], fetched[1]
+        os.makedirs(pool_dir, exist_ok=True)
+        _write_if_changed(os.path.join(pool_dir, f"{uuid}.{ext}"), data)
+        pin = f"{POOL_BASE}{uuid}.{ext}"
+    else:
+        os.makedirs(gen_dir, exist_ok=True)
+        _write_if_changed(os.path.join(gen_dir, uuid + ".png"),
+                          wordmark_png(clean_name(row.get("name")), uuid))
+        pin = GEN_BASE + uuid + ".png"
+    art_state[uuid] = {"src": artwork, "pin": pin}
+    return pin
+
+
 def update_pool_logo_overrides(stations, rows):
     """Pin logoOverrides for the exact pools the app picks from.
 
@@ -1371,17 +1506,23 @@ def update_pool_logo_overrides(stations, rows):
     dropped the third Compare card (Andrei: still 2). Now the
     pool is rebuilt from the same RB rows the app queries:
     Compare = tagExact genre, clickcount, limit 200, first per
-    country, every one pinned; Time = decade tags, votes, the
-    at-risk ones pinned (Greatest Hits Radio demoted jpg,
-    Easy 70s platform upload). Tracking state lives in
-    scripts/pool-logo-state.json, NOT in app-config.json: the
-    old _autoCompareLogoIds block was 32KB of the 107KB config
-    the phone downloads and parses every few minutes.
+    country plus runners-up, EVERY one pinned (a non-at-risk
+    external logo still showed initials while the phone waited
+    for its native blank-check verdict); Time = decade tags,
+    votes, the at-risk ones pinned (Greatest Hits Radio demoted
+    jpg, Easy 70s platform upload). Pins point at hosted artwork
+    (img/pool copy of the real logo, else img/gen wordmark), so
+    they load from our CDN with CORS and clear the initials at
+    once. Tracking state lives in scripts/pool-logo-state.json
+    and scripts/pool-art-state.json, NOT in app-config.json:
+    the old _autoCompareLogoIds block was 32KB of the 107KB
+    config the phone downloads and parses every few minutes.
     """
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "..")
     config_path = os.path.join(root, "app-config.json")
     gen_dir = os.path.join(root, "img", "gen")
+    pool_dir = os.path.join(root, "img", "pool")
     try:
         with open(config_path, encoding="utf-8") as fh:
             config = json.load(fh)
@@ -1401,13 +1542,21 @@ def update_pool_logo_overrides(stations, rows):
         auto_prev = config.get("_autoCompareLogoIds") or {}
     if not isinstance(auto_prev, dict):
         auto_prev = {}
+    art_state = {}
+    try:
+        with open(POOL_ART_STATE_FILE, encoding="utf-8") as fh:
+            art_state = json.load(fh)
+    except Exception:
+        art_state = {}
+    if not isinstance(art_state, dict):
+        art_state = {}
     by_uuid = {s["i"]: s for s in stations}
-    wanted = {}
+    pool_rows = {}
 
     def pin(row):
         uuid = row.get("stationuuid") or ""
         if uuid:
-            wanted["rb-" + uuid] = _pool_artwork(row, by_uuid, gen_dir)
+            pool_rows[uuid] = row
 
     live = [r for r in rows
             if r.get("stationuuid") and r.get("url_resolved")
@@ -1425,12 +1574,11 @@ def update_pool_logo_overrides(stations, rows):
             seen_cc[cc] = seen_cc.get(cc, 0) + 1
             # First per country is the pool pick; the app may skip
             # it (country-mismatch / genre name guard) and take the
-            # next. Pin every at-risk pick/runner-up: a non-at-risk
-            # raw logo already shows and is never dropped, and
-            # pinning all 223 pool stations bloated the config the
-            # phone parses on a timer (touch lag).
-            if _logo_at_risk(r, by_uuid):
-                pin(r)
+            # next. Pin every pick/runner-up to hosted artwork:
+            # pinning only at-risk ones left FM4/Hitradio O3/City
+            # Jazz on initials while their external logos waited
+            # for a native blank-check verdict (Andrei 08:26).
+            pin(r)
     # Time Machine: mirror the app ranking (decade in the name
     # beats votes, so Easy 70s with 6 votes still makes the
     # top-18 pool) and pin at-risk artwork in the top 30/decade.
@@ -1457,6 +1605,32 @@ def update_pool_logo_overrides(stations, rows):
         for r in pool[:30]:
             if _logo_at_risk(r, by_uuid):
                 pin(r)
+    # Resolve hosted artwork in parallel (logo downloads are the
+    # slow part; cached sources skip the network entirely).
+    artwork_by_uuid = {uuid: _pool_artwork(row, by_uuid, gen_dir)
+                       for uuid, row in pool_rows.items()}
+    wanted = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
+        futures = {ex.submit(_hosted_pool_artwork, row,
+                             artwork_by_uuid[uuid], gen_dir,
+                             pool_dir, art_state): uuid
+                   for uuid, row in pool_rows.items()}
+        for fut in concurrent.futures.as_completed(futures):
+            uuid = futures[fut]
+            try:
+                wanted["rb-" + uuid] = fut.result()
+            except Exception:
+                wanted["rb-" + uuid] = artwork_by_uuid[uuid]
+    # Prune hosted copies / art state for stations that left the
+    # pool, so img/pool cannot grow without bound.
+    try:
+        for name in os.listdir(pool_dir):
+            stem = name.rsplit(".", 1)[0]
+            if stem not in pool_rows:
+                os.remove(os.path.join(pool_dir, name))
+    except OSError:
+        pass
+    art_state = {u: v for u, v in art_state.items() if u in pool_rows}
     changed = 0
     for key, url in list(auto_prev.items()):
         if key not in wanted and overrides.get(key) == url:
@@ -1464,9 +1638,18 @@ def update_pool_logo_overrides(stations, rows):
             changed += 1
     auto_now = {}
     for key, url in wanted.items():
-        if key in overrides and key not in auto_prev:
+        existing = overrides.get(key)
+        uuid = key[3:]
+        if (existing and key not in auto_prev
+                and existing != artwork_by_uuid.get(uuid)
+                and not existing.startswith(POOL_BASE)
+                and existing != GEN_BASE + uuid + ".png"):
             continue  # manual override wins, never tracked/pruned
-        if overrides.get(key) != url:
+        # An untracked pin equal to the catalog artwork (FM4,
+        # Radyo Sputnik, Ibiza Chillout, Energy Osterreich) is an
+        # old auto pin, not a manual choice: replace it with the
+        # hosted copy so the initials clear fast.
+        if existing != url:
             overrides[key] = url
             changed += 1
         auto_now[key] = url
@@ -1481,6 +1664,9 @@ def update_pool_logo_overrides(stations, rows):
     try:
         with open(POOL_STATE_FILE, "w", encoding="utf-8") as fh:
             json.dump(auto_now, fh, ensure_ascii=False, sort_keys=True)
+            fh.write("\n")
+        with open(POOL_ART_STATE_FILE, "w", encoding="utf-8") as fh:
+            json.dump(art_state, fh, ensure_ascii=False, sort_keys=True)
             fh.write("\n")
     except OSError as exc:
         print(f"pool logo state not saved: {exc}")
@@ -1520,9 +1706,10 @@ def publish_catalog_and_wordmarks():
         return
     try:
         subprocess.run(["git", "add", "catalog.json", "img/gen",
-                        "img/lele-male.png", "stream-health.json",
-                        "app-config.json",
-                        "scripts/pool-logo-state.json"], check=True)
+                        "img/pool", "img/lele-male.png",
+                        "stream-health.json", "app-config.json",
+                        "scripts/pool-logo-state.json",
+                        "scripts/pool-art-state.json"], check=True)
         staged = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if staged.returncode == 0:
             return
