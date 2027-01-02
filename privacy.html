@@ -4,18 +4,20 @@
 <title>RadioWave — Privacy Policy</title>
 <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px 48px;line-height:1.6;color:#151a2e;background:#f6f7f9}pre{white-space:pre-wrap;font:inherit;margin:0}@media(prefers-color-scheme:dark){body{color:#f3f6fb;background:#0b0f16}}</style>
 </head><body><pre>RadioWave — Privacy Policy
-Last updated: 31 December 2026
+Last updated: 2 January 2027
 
-RadioWave is a live internet radio, podcast and shortwave (SSB/HAM) app.
+RadioWave is a live internet radio, Live sports, podcast and shortwave
+(SSB/HAM) app.
 You can use it fully without an account. Signing in with Google is optional
 and only adds favorites sync and Listen Together rooms. RadioWave contains
 no ads and does not use an advertising ID. We do not sell personal data.
 
 What stays on your device
 Your settings (language, theme, default country, volume, sleep timer), your
-radio alarm configuration, your own added streams and podcast feeds, your
-SSB listening journal, recordings you make in the app, and podcast episodes
-you download are stored only on your device and are never uploaded.
+Live sports filter choices, podcast queue, radio alarm configuration, your
+own added streams and podcast feeds, your SSB listening journal, recordings
+you make in the app, and podcast episodes you download are stored only on
+your device and are never uploaded.
 Favorites also stay only on your device unless you sign in (see below).
 Settings → Delete saved data removes favorites, your own streams and feeds;
 recordings, downloads and journal entries can be deleted individually in the
@@ -42,16 +44,35 @@ RadioWave uses Firebase Crashlytics. If the app crashes, a crash report
 Crashlytics installation identifier) is sent to Google so we can fix the
 problem. Crash reports do not contain your name, email or favorites.
 
-Station catalog, streaming and cover art
-The station list comes from the Radio Browser API (radio-browser.info), an
-open community catalog; browsing sends your search and filter choices (for
-example country or genre) to that service. When you play a station or
-podcast, your device connects directly to that station&#x27;s or podcast host&#x27;s
-server. Station logos are loaded from the stations&#x27; own websites or favicon
-services, and song cover art may be looked up on Apple&#x27;s iTunes service.
-Those third-party servers receive your IP address and standard technical
-information needed to deliver the content, as with any internet connection.
-Some third-party streams use plain HTTP instead of HTTPS.
+Station catalog, app configuration, streaming and cover art
+RadioWave uses its own verified station catalog, built from public station
+data including the open Radio Browser community catalog
+(radio-browser.info). The catalog, a small app-configuration file (for
+example station artwork links, feature settings and Live sports source
+addresses) and some station artwork are downloaded from RadioWave&#x27;s public
+GitHub Pages site, so GitHub receives your IP address and standard technical
+information needed to deliver those files. Most catalog searching and
+filtering happens on your device. Some features, such as Top, Compare,
+Time Machine fallback and Local Radio, may query Radio Browser mirrors and
+send the relevant genre, country or search choices to that service.
+When you play a station or podcast, your device connects directly to that
+station&#x27;s or podcast host&#x27;s server. Station logos may be loaded from
+RadioWave&#x27;s hosted artwork copies or generated wordmarks, the stations&#x27; own
+websites, or favicon services. Podcast search sends your search term and a
+country/category choice to Apple&#x27;s iTunes Search service, and song cover art
+may also be looked up there. Those third-party servers receive your IP
+address and standard technical information needed to deliver the content, as
+with any internet connection. Some third-party streams use plain HTTP
+instead of HTTPS.
+
+Live sports
+Live sports scores and schedules are fetched from ESPN public scoreboards
+and, if configured on the RadioWave server, other public sports sources
+listed in the app-configuration file. Team crests may be loaded from the
+sports source or its image servers. Your sport, country and league filter
+choices stay on your device; the sports servers receive your IP address and
+standard technical information needed to deliver the scores and images. No
+RadioWave account is needed for Live sports.
 
 SSB / HAM and DX Spots
 The SSB / HAM screen connects your device directly to public shortwave
@@ -64,13 +85,15 @@ personal data is sent beyond the connection itself.
 Map and weather
 The Explorer map tiles are loaded from OpenFreeMap (OpenStreetMap data);
 tile requests reveal the map area you are viewing to that service. Weather
-data comes from Open-Meteo. If you search for a city, the search text is
-sent to Open-Meteo&#x27;s geocoding service.
+data comes from MET Norway (api.met.no) and Open-Meteo, with wttr.in as a
+fallback. If you search for a city, the search text is sent to Open-Meteo&#x27;s
+geocoding service.
 
 Location (optional)
 Location is off unless you tap a GPS / Near me button or turn it on in
 Settings; the app never asks on startup. For weather, coordinates are
-rounded on your device to about 1 km before being sent to Open-Meteo. For
+rounded on your device to about 1 km before being sent to the weather
+provider. For
 Explorer &quot;Near me&quot; and Local Radio, your position is used on the device to
 centre the map and determine your country; the Android system geocoder may
 receive coordinates to resolve the city and country name. Precise location
@@ -88,9 +111,20 @@ tap it and grant microphone permission. Recognition may be performed by your
 device&#x27;s system speech service, which may process the audio online under its
 own privacy policy. We do not store voice recordings.
 
+
+Android Auto and background playback
+If you connect your phone to a car, Android Auto can show RadioWave
+favorites, recent and top stations and your podcast Up next queue on the car
+screen and send play, pause, next and previous commands to the app. This uses
+the station and episode information already stored on your phone; RadioWave
+does not create a separate Android Auto account. Background playback and
+Song Radar use the media foreground service described under Permissions.
+Song Radar checks the current, favorite and recent station stream metadata
+for artists you chose; your artist list stays on your device.
+
 Permissions
-- Internet / network state / Wi-Fi state: to load the catalog, map, weather
-  and play streams.
+- Internet / network state / Wi-Fi state: to load the catalog, app
+  configuration, Live sports, map and weather, and to play streams.
 - Notifications, exact alarms, full-screen intent, wake lock, boot
   completed, ignore battery optimization: only so the radio alarm can wake
   you at the time you set, including after a restart.
