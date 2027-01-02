@@ -8,12 +8,13 @@ Live radio and podcasts from 237 countries, Weather Radio, Android Auto, and a r
 
 ## Screenshots
 
-<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/01-home.svg" width="260" alt="RadioWave home"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/05-player.svg" width="260" alt="RadioWave player"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/15-explorer-map-detailed-v2.svg" width="260" alt="RadioWave Explorer map">
+Screenshots from the latest closed-testing build, taken on a Samsung phone.
 
-<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/03-podcasts.svg" width="260" alt="RadioWave podcasts"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/07-episodes.svg" width="260" alt="RadioWave podcast episodes"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/06-ssb.svg" width="260" alt="RadioWave SSB HAM">
+<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/01-home.svg?v=20270102b" width="260" alt="RadioWave home with Podcasts, Weather Radio and For You"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/06-ssb.svg?v=20270102b" width="260" alt="RadioWave SSB HAM receiver"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/11-dx-spots.svg?v=20270102b" width="260" alt="RadioWave DX Spots">
 
-<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/08-ssb-usa.svg" width="260" alt="RadioWave SSB connected with band conditions and UTC clock"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/12-ssb-journal.svg" width="260" alt="RadioWave SSB listening journal"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/13-ssb-presets.svg" width="260" alt="RadioWave SSB presets"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/14-compare.svg" width="260" alt="RadioWave Compare stations"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/16-live-sports.svg" width="260" alt="RadioWave Live sports football scores with team crests and sport, country and league filters"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/17-live-sports-tennis.svg" width="260" alt="RadioWave Live sports tennis ATP matches"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/18-live-sports-f1.svg" width="260" alt="RadioWave Live sports Formula 1 Grand Prix"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/19-live-sports-hockey.svg" width="260" alt="RadioWave Live sports hockey NHL scores with team crests"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/09-more.svg?v=20270102" width="260" alt="RadioWave More screen with Live sports, Podcasts, Radio map, Listen Together and SSB HAM"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/10-listen-together.svg" width="260" alt="RadioWave Listen Together room with share code">
+<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/15-explorer-map-detailed-v2.svg?v=20270102b" width="260" alt="RadioWave Explorer map, Austria 701 stations"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/16-live-sports.svg?v=20270102b" width="260" alt="RadioWave Live sports scores with team crests"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/09-more.svg?v=20270102b" width="260" alt="RadioWave More screen with Live sports full width">
 
+<img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/21-time-machine.svg?v=20270102b" width="260" alt="RadioWave Weather Radio and Time Machine"> <img src="https://cirsteaandrei86-pixel.github.io/RadioWave/img/20-car-mode.svg?v=20270102b" width="260" alt="RadioWave Car mode">
 
 ## Your radio, ready instantly
 Open RadioWave and your local stations are already there. For You picks, weather radio for your city, instant search and one-tap tools — Surprise, Focus, Map, Compare, Time Machine and SSB.
@@ -47,7 +48,7 @@ Create a room and share the code — friends join in seconds and hear the same s
 
 See amateur stations reported on air right now. Tap a spot and RadioWave tunes the SSB receiver to that exact frequency and mode, switches to that country's receiver — or the nearest one — and starts the sound automatically.
 
-<img src="img/11-dx-spots.svg" width="360" alt="RadioWave DX Spots live list">
+<img src="img/11-dx-spots.svg?v=20270102b" width="360" alt="RadioWave DX Spots live list">
 
 ## Compare stations
 
