@@ -54,7 +54,7 @@ See amateur stations reported on air right now. Tap a spot and RadioWave tunes t
 Hear three stations side by side by exact genre, then tap “Other stations” for a fresh set without scrolling back up. Compare keeps working with backup stations when the online catalog is not responding.
 
 ## Everything inside
-- <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — our own verified catalog of 22,630 stations from 237 countries, 17,437 with real logos (animated logos move), refreshed automatically from the server, country/genre/language filters, exact genre results
+- <img src="img/icons/globe.svg" width="22" height="22" alt=""> **Global catalog** — our own verified catalog of more than 22,000 stations from 237 countries, every station shown with artwork (animated logos move), refreshed automatically from the server, country/genre/language filters, exact genre results
 - **Live sports** — live scores with team crests: football from many countries, basketball, tennis, Formula 1 and hockey; choose sport, country and league, scores refresh every minute
 - **Automatic sync** — catalog, station logos, podcasts, weather and SSB information refresh by themselves in the background; new stations and logos arrive without waiting for an app update
 - <img src="img/icons/search.svg" width="22" height="22" alt=""> **Instant search** — results while you type: stations, podcasts, countries
@@ -81,7 +81,7 @@ Hear three stations side by side by exact genre, then tap “Other stations” f
 **RadioWave** · Version 1.2.102 · Android
 Developed by Andrei Cirstea
 
-Latest improvements: own verified station catalog (22,630 stations, 17,437 with real logos) with automatic background sync for station logos, catalog, podcasts, weather and SSB information — new data arrives from the server without an app update;  clear floating Back button in genre-filtered catalog lists; familiar Car Mode with softly rounded corners, Classic and Black themes, faster station logo loading everywhere including the Explorer map, foreground resync and smoother SSB NR/AGC, and Up next in Android Auto; podcast Up next queue; multi-URL stream failover; SSB noise reduction that cuts hiss without amplifying it, AGC and a soft limiter. New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
+Latest improvements: own verified station catalog (more than 22,000 stations, every station shown with artwork) with automatic background sync for station logos, catalog, podcasts, weather and SSB information — new data arrives from the server without an app update;  clear floating Back button in genre-filtered catalog lists; familiar Car Mode with softly rounded corners, Classic and Black themes, faster station logo loading everywhere including the Explorer map, foreground resync and smoother SSB NR/AGC, and Up next in Android Auto; podcast Up next queue; multi-URL stream failover; SSB noise reduction that cuts hiss without amplifying it, AGC and a soft limiter. New in 1.2.102: Weather Radio with wind, humidity, rain chance, alerts and spoken bulletin; SSB NR, AGC and Squelch with a clear Full receiver state; Explorer compact centred pins with automatic detailed-map retry; floating Back button in long station lists; History & stats.
 
 ## Share your opinion
 
