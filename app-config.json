@@ -1,6 +1,6 @@
 {
-  "version": 27,
-  "updatedAt": "2027-01-01T18:40:00+01:00",
+  "version": 28,
+  "updatedAt": "2027-01-02T05:10:00+01:00",
   "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
   "logoOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
@@ -64,7 +64,17 @@
     "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg",
     ".quran radio|AE": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg",
     "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg",
-    ".beautiful recitation|BH": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+    ".beautiful recitation|BH": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg",
+    "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg",
+    ".شهر رمضان|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg",
+    "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg",
+    ".صور من حياة الصحابة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg",
+    "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg",
+    ".مختصر السيرة|TN": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg",
+    "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+    "’t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+    "'t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+    "t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
   },
   "stationOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
@@ -176,16 +186,16 @@
       "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
     },
     "rb-961b7325-0601-11e8-ae97-52543be04c81": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
     },
     ".977 80s|US": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
     },
     "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
     },
     ".977 hitz|US": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
     },
     "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
@@ -206,10 +216,10 @@
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
     },
     "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
     },
     ".977 the mix|US": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
     },
     "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
@@ -242,16 +252,46 @@
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
     },
     "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
     },
     ".quran radio|AE": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
     },
     "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
     },
     ".beautiful recitation|BH": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+    },
+    "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
+    },
+    ".شهر رمضان|TN": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
+    },
+    "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
+    },
+    ".صور من حياة الصحابة|TN": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
+    },
+    "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
+    },
+    ".مختصر السيرة|TN": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
+    },
+    "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "’t is vloms|BE": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "'t is vloms|BE": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "t is vloms|BE": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
     }
   },
   "podcasts": [],
@@ -271,7 +311,7 @@
   },
   "minSupportedVersion": 0,
   "updateMessage": "",
-  "versiune_config": 27,
+  "versiune_config": 28,
   "module_active": {
     "ssb": true,
     "listen_together": true,
@@ -283,8 +323,8 @@
   "ssb_receivers": [],
   "podcasts_catalog": [],
   "meta": {
-    "version": 27,
-    "updatedAt": "2027-01-01T18:40:00+01:00"
+    "version": 28,
+    "updatedAt": "2027-01-02T05:10:00+01:00"
   },
   "features": {
     "ssb": true,
@@ -408,16 +448,16 @@
       "favicon": "https://4ever49radio.nl/wp-content/uploads/2022/11/cropped-4EVER49-V2.1-Full-Colour-1000x10000-1.png"
     },
     "rb-961b7325-0601-11e8-ae97-52543be04c81": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
     },
     ".977 80s|US": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961b7325-0601-11e8-ae97-52543be04c81.svg"
     },
     "rb-961d5c4e-0601-11e8-ae97-52543be04c81": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
     },
     ".977 hitz|US": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961d5c4e-0601-11e8-ae97-52543be04c81.svg"
     },
     "rb-8f1e8acf-2ce6-4542-a423-bc29ea514e4a": {
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
@@ -438,10 +478,10 @@
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
     },
     "rb-961dbb40-0601-11e8-ae97-52543be04c81": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
     },
     ".977 the mix|US": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/961dbb40-0601-11e8-ae97-52543be04c81.svg"
     },
     "rb-5f7cdd03-86fc-4d13-89c1-2f9a0b92fc23": {
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
@@ -474,16 +514,46 @@
       "logo": "https://www.google.com/s2/favicons?domain=rm.fm&sz=128"
     },
     "rb-f5ed3c61-16a2-4d89-af2d-966346d7ae7b": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
     },
     ".quran radio|AE": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/f5ed3c61-16a2-4d89-af2d-966346d7ae7b.svg"
     },
     "rb-0857be2a-4c33-4f86-910c-0b97e2c83a65": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
     },
     ".beautiful recitation|BH": {
-      "logo": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/0857be2a-4c33-4f86-910c-0b97e2c83a65.svg"
+    },
+    "rb-317620d4-45dc-4a36-8d77-e6ce6a30ba45": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
+    },
+    ".شهر رمضان|TN": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/317620d4-45dc-4a36-8d77-e6ce6a30ba45.svg"
+    },
+    "rb-8a2c22b7-5350-4ed2-9781-a4f36eccd230": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
+    },
+    ".صور من حياة الصحابة|TN": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/8a2c22b7-5350-4ed2-9781-a4f36eccd230.svg"
+    },
+    "rb-4aea2140-cdf1-404b-bd3d-471c2f26fd12": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
+    },
+    ".مختصر السيرة|TN": {
+      "favicon": "https://cirsteaandrei86-pixel.github.io/RadioWave/img/gen/4aea2140-cdf1-404b-bd3d-471c2f26fd12.svg"
+    },
+    "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "’t is vloms|BE": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "'t is vloms|BE": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "t is vloms|BE": {
+      "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
     }
   },
   "time_machine": {},
