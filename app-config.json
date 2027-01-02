@@ -1,6 +1,6 @@
 {
-  "version": 28,
-  "updatedAt": "2027-01-02T05:10:00+01:00",
+  "version": 29,
+  "updatedAt": "2027-01-02T06:40:00+01:00",
   "catalogUrl": "https://cirsteaandrei86-pixel.github.io/RadioWave/catalog.json",
   "logoOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": "https://www.asiafm.com.tw/wp-content/uploads/2021/07/asia_logo1.gif",
@@ -74,7 +74,11 @@
     "rb-fbbc02d6-4105-4ea5-8fc8-7a7c7b0b697d": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
     "’t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
     "'t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
-    "t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    "t is vloms|BE": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png",
+    "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg",
+    "630 ched|CA": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg",
+    "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png",
+    "91.9 prime radio kampala|UG": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
   },
   "stationOverrides": {
     "rb-ca368d8d-6f1e-4b5c-bab2-70e84fefe8ea": {
@@ -292,6 +296,18 @@
     },
     "t is vloms|BE": {
       "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": {
+      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+    },
+    "630 ched|CA": {
+      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+    },
+    "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": {
+      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
+    },
+    "91.9 prime radio kampala|UG": {
+      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
     }
   },
   "podcasts": [],
@@ -311,7 +327,7 @@
   },
   "minSupportedVersion": 0,
   "updateMessage": "",
-  "versiune_config": 28,
+  "versiune_config": 29,
   "module_active": {
     "ssb": true,
     "listen_together": true,
@@ -323,8 +339,8 @@
   "ssb_receivers": [],
   "podcasts_catalog": [],
   "meta": {
-    "version": 28,
-    "updatedAt": "2027-01-02T05:10:00+01:00"
+    "version": 29,
+    "updatedAt": "2027-01-02T06:40:00+01:00"
   },
   "features": {
     "ssb": true,
@@ -554,6 +570,18 @@
     },
     "t is vloms|BE": {
       "favicon": "https://tisvloms.eu/wp-content/uploads/2025/01/cropped-Green-logo-600-192x192.png"
+    },
+    "rb-0b4b5555-2525-4c1d-9854-51fa9e6e95a5": {
+      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+    },
+    "630 ched|CA": {
+      "favicon": "https://globalnews.ca/wp-content/uploads/2021/01/630-CHED-Oilers-Radio-300x300-Tile-CLEAN.jpg"
+    },
+    "rb-b3527e79-5a7a-4f80-87e5-4db6bb9659e5": {
+      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
+    },
+    "91.9 prime radio kampala|UG": {
+      "favicon": "https://api.primeradio.co.ug/files/images/brand/prime-logo.png"
     }
   },
   "time_machine": {},
