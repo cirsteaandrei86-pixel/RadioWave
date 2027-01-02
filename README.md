@@ -28,7 +28,7 @@ Tap a country on the detailed world map and its stations open right away. Instan
 Browse and search shows, open episodes in one tap, download for offline listening and get notified when a favourite podcast publishes a new episode.
 
 ## Real SSB / HAM shortwave
-Slide the precise analogue scale and tune live shortwave receivers around the world, in a new balanced full-screen layout with the status bar hidden. 11 bands, LSB / USB / AM with Auto mode, fine tuning in exact 0.01 steps like a real rig, a one-tap Presets button (Shannon, FT8 and more — tap again to return), a 2.4 kHz / 500 Hz filter, band conditions with a live UTC clock, day–night band activity dots and a real S-meter. Log what you hear in the listening journal — frequency, mode, receiver, UTC and signal are filled in automatically. If a receiver is full, RadioWave moves to the next good one automatically — the sound keeps going.
+Slide the precise analogue scale and tune live shortwave receivers around the world, in a new balanced full-screen layout with the status bar hidden. 11 bands, LSB / USB / AM with Auto mode, fine tuning in exact 0.01 steps like a real rig, a one-tap Presets button (Shannon, FT8 and more — tap again to return), a 2.4 kHz / 500 Hz filter, band conditions with a live UTC clock, day–night band activity dots and a real S-meter. Log what you hear in the listening journal — frequency, mode, receiver, UTC and signal are filled in automatically. Receivers are public third-party KiwiSDR receivers with shared channels, so availability can change: if a receiver is full or does not answer, RadioWave tries another one, and reception can change with conditions at the receiver.
 
 
 ## Every function, one tap away

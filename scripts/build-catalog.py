@@ -290,8 +290,81 @@ def is_rautemusik(s):
     return False
 
 
+_DECADE_BAD_TAGS = {"news", "talk", "sports", "sport", "comedy",
+                    "religion", "weather"}
+
+
+def _ordered_tags(raw):
+    """Decade and bad-genre tags first, then the rest, deduped.
+
+    The catalog keeps only the first 6 tags; without this a
+    station tagged with many genres could lose its decade tag
+    (Time Machine) or its news/talk tag (exclusion) to the
+    truncation, and the app would judge it on partial data.
+    """
+    seen, front, rest = set(), [], []
+    for t in (raw or "").split(","):
+        t = t.strip().lower()
+        if not t or t in seen:
+            continue
+        seen.add(t)
+        if (re.fullmatch(r"(19|20)\d0s", t) or re.fullmatch(r"\d0s", t)
+                or t in _DECADE_BAD_TAGS):
+            front.append(t)
+        else:
+            rest.append(t)
+    return front + rest
+
+
+def _time_decade_verdict(name, tags, dec):
+    """Strict decade admission, mirroring the app.
+
+    Explicit decade form in the name admits; a bare year only
+    with a corroborating decade tag; a name saying other
+    decade(s) only is excluded; tag-only requires this decade
+    to be the station's only decade tag. Multi-decade names
+    lose 40 per extra decade. Returns (admit, score).
+    """
+    n = (name or "").lower()
+    explicit, bare, tag_decs = [], [], []
+    for d in range(1950, 2030, 10):
+        short = str(d)[2:]
+        if (re.search(rf"(?<!\d){d}\s*['’]?\s*s(?![a-z])", n)
+                or re.search(rf"(?<!\d){d}er(?![a-z])", n)
+                or re.search(rf"(?<!\d){d}-(es|e|te|x)\b", n)
+                or re.search(rf"(?<![a-z0-9])['’]?{short}\s*['’]?\s*s(?![a-z])", n)
+                or re.search(rf"(?<![a-z0-9])['’]?{short}er(?![a-z])", n)):
+            explicit.append(d)
+        if re.search(rf"(?<!\d){d}(?!\d)", n):
+            bare.append(d)
+    for t in tags:
+        t = t.strip().lower()
+        if re.fullmatch(r"(19|20)\d0s", t):
+            tag_decs.append(int(t[:4]))
+        elif re.fullmatch(r"\d0s", t):
+            v = int(t[:2])
+            tag_decs.append(1900 + v if v >= 50 else 2000 + v)
+    tag_set = sorted(set(tag_decs))
+    if dec in explicit:
+        kind = "explicit"
+    elif explicit:
+        kind = ""
+    elif dec in bare and dec in tag_set:
+        kind = "bare"
+    elif tag_set == [dec] and not bare:
+        kind = "tag"
+    else:
+        kind = ""
+    if not kind:
+        return False, -9999
+    score = (0 if kind == "tag" else 100)
+    score -= 40 * max(0, len(explicit) - 1)
+    score -= 8 * max(0, len(tag_set) - 1)
+    return True, score
+
+
 def compact(r):
-    tags = [t.strip().lower() for t in (r.get("tags") or "").split(",") if t.strip()][:6]
+    tags = _ordered_tags(r.get("tags"))[:6]
     out = {
         "i": r["stationuuid"],
         "n": clean_name(r.get("name")),
@@ -1579,30 +1652,25 @@ def update_pool_logo_overrides(stations, rows):
             # Jazz on initials while their external logos waited
             # for a native blank-check verdict (Andrei 08:26).
             pin(r)
-    # Time Machine: mirror the app ranking (decade in the name
-    # beats votes, so Easy 70s with 6 votes still makes the
-    # top-18 pool) and pin at-risk artwork in the top 30/decade.
+    # Time Machine: mirror the app strict decade admission and
+    # ranking (explicit decade name first, multi-decade names
+    # penalised), pin at-risk artwork in the top 30/decade.
     for dec in (1970, 1980, 1990, 2000, 2010, 2020):
-        tags = (f"{dec}s", f"{str(dec)[2:]}s")
-        pool = [r for r in live
-                if any(t in [x.strip().lower() for x in
-                             (r.get("tags") or "").split(",")]
-                       for t in tags)]
-        def time_score(r, dec=dec):
-            name = (r.get("name") or "").lower()
-            short = str(dec)[2:] + "s"
-            sc = 0
-            if short in name or str(dec) in name:
-                sc += 100
-            decade_tags = [t for t in (r.get("tags") or "").split(",")
-                           if re.fullmatch(r"(19|20)\d0s",
-                                           t.strip().lower())]
-            sc -= max(0, len(decade_tags) - 1) * 8
+        pool = []
+        for r in live:
+            tags = [x.strip().lower() for x in
+                    (r.get("tags") or "").split(",") if x.strip()]
+            if any(t in _DECADE_BAD_TAGS for t in tags):
+                continue
+            admit, base = _time_decade_verdict(r.get("name"), tags, dec)
+            if not admit:
+                continue
+            sc = base
             sc += math.log10(1 + (r.get("votes") or 0)) * 4
             sc += math.log10(1 + (r.get("clickcount") or 0))
-            return sc
-        pool.sort(key=lambda r: -time_score(r))
-        for r in pool[:30]:
+            pool.append((sc, r))
+        pool.sort(key=lambda x: -x[0])
+        for _sc, r in pool[:30]:
             if _logo_at_risk(r, by_uuid):
                 pin(r)
     # Resolve hosted artwork in parallel (logo downloads are the
