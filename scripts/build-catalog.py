@@ -6,7 +6,10 @@ so the app downloads one already-cleaned, deduped JSON file instead of
 needing a Play Store update whenever the catalog needs refreshing.
 
 Cleaning mirrors the app's own v219 rules:
-- broken stations dropped (hidebroken + lastcheckok)
+- broken stations dropped (hidebroken + lastcheckok, plus our own
+  automatic stream-health probing: HLS app-compatibility every run,
+  direct streams in rotation, repeated confirmed failures dropped,
+  working alternates promoted, HLS redirects without CORS rewritten)
 - display name cleaned ("ORF Hitradio Ö3 | HQ" -> "Hitradio Ö3")
 - quality/broadcaster variants merged into ONE entry, keeping the best
   stream (bitrate/HQ/https/clicks/votes), logo and homepage of the group,
@@ -19,6 +22,7 @@ small enough for phones; the app falls back to the live Radio Browser
 mirrors for anything not in this file.
 """
 import base64
+import concurrent.futures
 import hashlib
 import html
 import json
@@ -29,11 +33,14 @@ import struct
 import subprocess
 import sys
 import time
+import socket
+import ssl
 import unicodedata
+import urllib.error
 import zlib
 import urllib.request
 from datetime import datetime, timezone
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 
 MIRRORS = [
     "https://de1.api.radio-browser.info",
@@ -781,6 +788,543 @@ def fix_generic_logos(stations):
     return stations
 
 
+# --- Shared-hosting homepage generic-arrow auto-fix (Gachi, 2027-01-02) ---
+# The app demotes uploaded/photo-risk logos (images.zeno.fm, uploads
+# jpg/webp, off-site jpg/webp) behind homepage site-icon candidates.
+# When the homepage is a shared-hosting subdomain (neocities.org,
+# blogspot, wordpress.com, wixsite, sites.google.com...) those
+# candidates are the platform's generic favicon (grey arrow/globe
+# from the favicon service), which loads fine and stops the chain
+# before the station's real logo. Dropping such a homepage from the
+# catalog leaves the real logo as the only candidate. A real
+# station homepage is kept: its own icon winning over a photo-risk
+# upload is intentional (selfie protection).
+SHARED_HOME_ROOTS = {
+    "neocities.org", "blogspot.com", "wordpress.com", "wixsite.com",
+    "github.io", "gitlab.io", "netlify.app", "vercel.app",
+    "weebly.com", "jimdosite.com", "yolasite.com", "strikingly.com",
+    "tumblr.com", "medium.com", "substack.com", "systeme.io",
+    "pages.dev", "web.app", "firebaseapp.com", "glitch.me",
+    "replit.app", "surge.sh", "bitbucket.io", "sourceforge.io",
+    "notion.site", "carrd.co", "linktr.ee", "beacons.ai",
+    "taplink.cc", "solo.to", "bio.link", "webnode.com",
+    "webnode.page", "ucoz.com", "ucoz.net", "ucoz.ru", "narod.ru",
+    "tripod.com", "angelfire.com", "geocities.ws", "readthedocs.io",
+}
+SHARED_HOME_HOSTS = {"sites.google.com", "groups.google.com"}
+_PHOTO_UPLOAD_PAT = re.compile(
+    r"(images\.zeno\.fm|proxy\.zeno\.fm|zeno\.fm/_ipx|"
+    r"/content/stations/|scontent[\w.-]*\.fbcdn\.net|"
+    r"cdninstagram\.com|fbcdn\.net|/profile_images/|"
+    r"/(avatar|avatars|cover|photo|photos|selfie)[/_.-])", re.I)
+
+
+def logo_demoted_in_app(station):
+    """Mirror imgPhotoUpload/imgPhotoRisk in the app."""
+    fav = (station.get("f") or "").strip()
+    if not fav:
+        return False
+    if _PHOTO_UPLOAD_PAT.search(fav):
+        return True
+    if (re.search(r"/(wp-content/)?uploads/", fav, re.I)
+            and re.search(r"\.(jpe?g|webp)(\?|$)", fav, re.I)
+            and not re.search(r"logo|icon|favicon", fav, re.I)):
+        return True
+    if (re.search(r"\.(jpe?g|webp)(\?|$)", fav, re.I)
+            and not re.search(
+                r"logo|icon|favicon|apple-touch|android-chrome",
+                fav, re.I)
+            and host(fav) != host(station.get("p"))):
+        return True
+    return False
+
+
+def fix_shared_homepage_logos(stations):
+    fixed = 0
+    for s in stations:
+        home = host(s.get("p"))
+        if not home or not logo_demoted_in_app(s):
+            continue
+        root = root_host(home)
+        if (home in SHARED_HOME_HOSTS or root in SHARED_HOME_ROOTS
+                or re.fullmatch(r"blogspot\.[a-z.]+", root or "")):
+            del s["p"]
+            fixed += 1
+    if fixed:
+        print(f"shared-hosting homepages dropped so the real logo "
+              f"shows instead of the generic arrow: {fixed}")
+    return stations
+
+
+# --- Automatic broken-stream filtering (Andrei 2027-01-02) ---
+# Radio Browser hidebroken/lastcheckok is not enough: a stream can
+# answer their checker yet never play in the app. 1170 SEN Sydney:
+# the HLS master playlist 302-redirects to another CloudFront host
+# and the redirect response has no CORS header, so hls.js (XHR from
+# the app origin) rejects it and the player sits on "Connecting...".
+# Every rebuild now probes streams server-side, automatically:
+#   * every HLS station, every run: playlist -> variant -> segment,
+#     CORS required on each hop (hls.js needs it); a redirect hop
+#     without CORS is rewritten to the final clean URL when that
+#     works; no-CORS / ENDLIST / empty = app-broken;
+#   * direct streams in rotation (oldest-checked first, popular
+#     first among never-checked), reading only a few KB and
+#     validating status + audio content/magic;
+#   * a working alternate is promoted over a broken primary;
+#   * a station is dropped only after repeated confirmed failures
+#     across separate runs (hard: 404/410/DNS/refused/TLS/HTML/
+#     empty; soft geo/bot/timeout/5xx needs many more, spanning
+#     days), and it returns automatically when it answers again.
+# Health state persists in stream-health.json, committed by the
+# same self-publish step, so no manual work and no Play update.
+STREAM_HEALTH_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..",
+    "stream-health.json")
+_PROBE_UA = ("Mozilla/5.0 (Linux; Android 14; SM-A576B) "
+             "AppleWebKit/537.36 (KHTML, like Gecko) "
+             "Chrome/120.0 Mobile Safari/537.36 RadioWave/1.0")
+_TOKEN_QUERY = {"token", "auth", "expires", "expire", "sig",
+                "signature", "key", "session", "skey", "hash",
+                "policy", "awsaccesskeyid", "x-amz-signature"}
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_PROBE_OPENER = urllib.request.build_opener(_NoRedirect)
+
+
+def _cors_ok(headers):
+    value = (headers.get("Access-Control-Allow-Origin") or "").strip()
+    return value in ("*", "null")
+
+
+def _probe_fetch(url, max_bytes, deadline, range_bytes=False):
+    """One GET following redirects manually, recording CORS per hop.
+
+    Returns dict(status, final_url, headers, body, no_cors_hop,
+    error) where error is None or (kind, detail), kind hard/soft.
+    """
+    current = url
+    no_cors_hop = False
+    for _hop in range(6):
+        remaining = deadline - time.time()
+        if remaining <= 0.5:
+            return {"error": ("soft", "probe-deadline")}
+        headers = {"User-Agent": _PROBE_UA, "Origin": "null",
+                   "Accept": "*/*", "Icy-MetaData": "0"}
+        if range_bytes:
+            headers["Range"] = f"bytes=0-{max_bytes - 1}"
+        req = urllib.request.Request(current, headers=headers)
+        try:
+            resp = _PROBE_OPENER.open(req, timeout=min(8, remaining))
+            status, hdrs = resp.status, resp.headers
+            body = resp.read(max_bytes + 1)
+            resp.close()
+            return {"status": status, "final_url": current,
+                    "headers": hdrs, "body": body,
+                    "no_cors_hop": no_cors_hop}
+        except urllib.error.HTTPError as err:
+            hdrs = err.headers
+            if err.code in (301, 302, 303, 307, 308):
+                location = hdrs.get("Location") or ""
+                try:
+                    err.close()
+                except Exception:
+                    pass
+                if not location:
+                    return {"error": ("hard", f"http-{err.code}-no-location")}
+                if not _cors_ok(hdrs):
+                    no_cors_hop = True
+                current = urljoin(current, location)
+                if not re.match(r"https?://", current, re.I):
+                    return {"error": ("hard", "redirect-non-http")}
+                continue
+            try:
+                body = err.read(2048)
+                err.close()
+            except Exception:
+                body = b""
+            kind = "hard" if err.code in (404, 410) else "soft"
+            return {"status": err.code, "final_url": current,
+                    "headers": hdrs, "body": body,
+                    "no_cors_hop": no_cors_hop,
+                    "error": (kind, f"http-{err.code}")}
+        except (socket.gaierror,) as err:
+            return {"error": ("hard", f"dns:{err}")}
+        except (ConnectionRefusedError,) as err:
+            return {"error": ("hard", f"refused:{err}")}
+        except (ssl.SSLError,) as err:
+            return {"error": ("hard", f"tls:{err}")}
+        except Exception as err:  # timeout, reset, proxy, ...
+            return {"error": ("soft", f"{type(err).__name__}:{err}")}
+    return {"error": ("hard", "too-many-redirects")}
+
+
+def _clean_rewrite_url(url):
+    """Final URL safe to store: no token/session query that expires."""
+    try:
+        q = parse_qs(urlparse(url).query)
+    except ValueError:
+        return False
+    return not any(k.lower() in _TOKEN_QUERY for k in q)
+
+
+_AUDIO_MAGIC = (b"ID3", b"fLaC", b"OggS", b"RIFF", b"\xff\xfb",
+                b"\xff\xf3", b"\xff\xf2", b"\xff\xf1", b"\xff\xf9")
+
+
+def _looks_like_audio(body, content_type):
+    ct = (content_type or "").lower()
+    if ct.startswith(("audio/", "video/")) or "ogg" in ct:
+        return len(body) >= 256
+    if ct.startswith(("text/html", "application/json",
+                      "application/xml", "text/xml")):
+        return False
+    if body[:15].lower().startswith((b"<!doctype html", b"<html")):
+        return False
+    return len(body) >= 256 and body.startswith(_AUDIO_MAGIC)
+
+
+def _probe_hls(url, deadline, depth=0):
+    """HLS as hls.js in the app meets it: CORS on playlist, variant
+    and segment; live segments present; no ENDLIST."""
+    got = _probe_fetch(url, 65536, deadline)
+    if got.get("error"):
+        return got["error"][0], got["error"][1], None
+    if not _cors_ok(got["headers"]) and not got.get("no_cors_hop"):
+        return "hard", "hls-no-cors", None
+    text = got["body"].decode("utf-8", "ignore")
+    if "#EXTM3U" not in text:
+        return "hard", "hls-not-playlist", None
+    lines = [x.strip() for x in text.splitlines() if x.strip()]
+    rewrite = None
+    if got.get("no_cors_hop") and got["final_url"] != url \
+            and _clean_rewrite_url(got["final_url"]):
+        rewrite = got["final_url"]
+    if "#EXT-X-STREAM-INF" in text:
+        variants = [x for x in lines if not x.startswith("#")]
+        if not variants:
+            return "hard", "hls-no-variant", None
+        kind, detail, _rw = _probe_hls(
+            urljoin(got["final_url"], variants[0]), deadline, depth + 1) \
+            if depth < 2 else ("hard", "hls-too-deep", None)
+        return kind, detail, rewrite if kind == "ok" else None
+    if "#EXT-X-ENDLIST" in text:
+        return "hard", "hls-endlist", None
+    segments = [x for x in lines if not x.startswith("#")]
+    if not segments:
+        return "hard", "hls-no-segments", None
+    for seg in reversed(segments[-2:]):
+        seg_url = urljoin(got["final_url"], seg)
+        got_seg = _probe_fetch(seg_url, 4096, deadline,
+                               range_bytes=True)
+        if got_seg.get("error"):
+            continue
+        if not _cors_ok(got_seg["headers"]):
+            return "hard", "hls-segment-no-cors", None
+        if len(got_seg["body"]) >= 256:
+            return "ok", "hls-ok", rewrite
+    return "soft", "hls-segment-unreachable", None
+
+
+def _probe_stream(url, deadline):
+    """Returns (kind, detail, rewrite_url): kind ok/hard/soft."""
+    url = (url or "").strip()
+    if not re.match(r"https?://", url, re.I):
+        return "hard", "non-http-url", None
+    if re.search(r"\.m3u8(\?|#|$)", url, re.I):
+        return _probe_hls(url, deadline)
+    got = _probe_fetch(url, 8192, deadline)
+    if got.get("error"):
+        return got["error"][0], got["error"][1], None
+    ct = got["headers"].get_content_type() \
+        if hasattr(got["headers"], "get_content_type") else ""
+    body = got["body"]
+    if "mpegurl" in ct or body[:7] == b"#EXTM3U":
+        return _probe_hls(got["final_url"], deadline)
+    if re.search(r"\.(pls|m3u)(\?|#|$)", url, re.I) \
+            or ct in ("audio/x-scpls", "audio/mpegurl",
+                      "application/pls+xml"):
+        text = body.decode("utf-8", "ignore")
+        entries = re.findall(r"(?im)^File\d+=(https?://\S+)", text) \
+            or [x.strip() for x in text.splitlines()
+                if x.strip().startswith(("http://", "https://"))]
+        if not entries:
+            return "hard", "playlist-empty", None
+        kind, detail, _rw = _probe_stream(entries[0], deadline)
+        rewrite = entries[0] if kind == "ok" \
+            and _clean_rewrite_url(entries[0]) else None
+        return kind, f"playlist:{detail}", rewrite
+    if _looks_like_audio(body, ct):
+        return "ok", "audio-ok", None
+    # Shoutcast root "/" answers an HTML status page; the app
+    # derives /; and /;stream.nsv mounts (v210). Probe those too
+    # and rewrite to the working mount instead of dropping a
+    # station that plays fine on the phone.
+    try:
+        parsed = urlparse(got["final_url"])
+        origin = f"{parsed.scheme}://{parsed.netloc}"
+        mounts = []
+        if parsed.path in ("", "/"):
+            mounts = ["/;", "/;stream.nsv", "/stream", "/live"]
+        elif re.search(r"\.(pls|m3u)$", parsed.path, re.I):
+            mounts = ["/;", "/;stream.nsv", "/stream", "/live"]
+        for mount in mounts:
+            m_kind, _m_detail, _m_rw = _probe_stream(
+                origin + mount, deadline)
+            if m_kind == "ok":
+                return "ok", "derived-mount-ok", origin + mount
+    except ValueError:
+        pass
+    if len(body) < 256:
+        return "hard", "empty-body", None
+    return "hard", f"not-audio:{ct or 'unknown'}", None
+
+
+def _is_hls_station(s):
+    return bool(s.get("h")) or bool(
+        re.search(r"\.m3u8(\?|#|$)", s.get("u") or "", re.I))
+
+
+def _load_stream_health():
+    try:
+        with open(STREAM_HEALTH_FILE, encoding="utf-8") as fh:
+            data = json.load(fh)
+        if isinstance(data, dict) and isinstance(
+                data.get("stations"), dict):
+            return data["stations"]
+    except Exception:
+        pass
+    return {}
+
+
+def _save_stream_health(health):
+    payload = {"version": 1, "stations": health}
+    text = json.dumps(payload, separators=(",", ":"), sort_keys=True)
+    try:
+        with open(STREAM_HEALTH_FILE, encoding="utf-8") as fh:
+            if fh.read() == text:
+                return
+    except OSError:
+        pass
+    with open(STREAM_HEALTH_FILE, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def filter_broken_streams(stations):
+    """Probe, promote working alternates, drop confirmed-dead.
+
+    Health entry per station uuid:
+    [url_hash, last_probe, last_ok, hard_fails, soft_fails,
+     first_fail, reason]
+    """
+    try:
+        limit = int(os.environ.get("RW_STREAM_PROBE_LIMIT", "4000"))
+        budget = float(os.environ.get("RW_STREAM_PROBE_SECONDS", "480"))
+    except ValueError:
+        limit, budget = 4000, 480.0
+    if limit <= 0:
+        print("stream probing disabled by RW_STREAM_PROBE_LIMIT=0")
+        return stations
+    health = _load_stream_health()
+    now = int(time.time())
+    by_id = {s["i"]: s for s in stations}
+    # Prune health for stations no longer in the catalog.
+    health = {k: v for k, v in health.items() if k in by_id}
+
+    def entry(s):
+        url_hash = hashlib.md5(
+            (s.get("u") or "").encode()).hexdigest()[:12]
+        e = health.get(s["i"])
+        if not isinstance(e, list) or len(e) < 7 or e[0] != url_hash:
+            e = [url_hash, 0, 0, 0, 0, 0, ""]
+            health[s["i"]] = e
+        return e
+
+    for s in stations:
+        entry(s)
+    # Selection: every HLS station (app-compatibility, SEN class),
+    # previously-failing stations (confirm or heal), then the
+    # oldest-checked direct streams, popular first when never
+    # checked, so the whole catalog rotates through automatically.
+    hls = [s for s in stations if _is_hls_station(s)]
+    hls_ids = {s["i"] for s in hls}
+    failing = [s for s in stations
+               if s["i"] not in hls_ids
+               and (health[s["i"]][3] or health[s["i"]][4])]
+    failing_ids = {s["i"] for s in failing}
+    rest = [s for s in stations
+            if s["i"] not in hls_ids and s["i"] not in failing_ids]
+    rest.sort(key=lambda s: (health[s["i"]][1],
+                             -(s.get("k") or 0)))
+    failing.sort(key=lambda s: health[s["i"]][1])
+    selected = (hls + failing + rest)[:limit]
+    print(f"stream probing {len(selected)} of {len(stations)} "
+          f"({len(hls)} HLS, {len(failing)} recheck, "
+          f"budget {budget:.0f}s)")
+
+    def probe_one(s):
+        deadline = time.time() + 25
+        kind, detail, rewrite = _probe_stream(s.get("u"), deadline)
+        promoted = None
+        if kind != "ok":
+            for alt in (s.get("e") or [])[:3]:
+                if alt == s.get("u"):
+                    continue
+                a_kind, _a_detail, a_rewrite = _probe_stream(
+                    alt, time.time() + 25)
+                if a_kind == "ok":
+                    promoted = a_rewrite or alt
+                    kind, detail = "ok", f"alternate-promoted:{detail}"
+                    break
+        return s["i"], kind, detail, rewrite, promoted
+
+    results = {}
+    started = time.time()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=96) as pool:
+        futures = {pool.submit(probe_one, s): s for s in selected}
+        try:
+            for fut in concurrent.futures.as_completed(
+                    futures, timeout=budget):
+                try:
+                    sid, kind, detail, rewrite, promoted = fut.result()
+                    results[sid] = (kind, detail, rewrite, promoted)
+                except Exception as exc:
+                    s = futures[fut]
+                    results[s["i"]] = ("soft", f"probe-error:{exc}",
+                                       None, None)
+        except concurrent.futures.TimeoutError:
+            print(f"stream probe budget reached: "
+                  f"{len(results)}/{len(selected)} done, "
+                  f"rest rotate to the next run")
+            for fut in futures:
+                fut.cancel()
+
+    counts = {"ok": 0, "hard": 0, "soft": 0}
+    rewritten = promoted_count = 0
+    for sid, (kind, detail, rewrite, promoted) in results.items():
+        s = by_id[sid]
+        e = health[sid]
+        e[1] = now
+        counts[kind] = counts.get(kind, 0) + 1
+        if kind == "ok":
+            e[2] = now
+            e[3] = e[4] = e[5] = 0
+            e[6] = detail
+            if promoted:
+                alts = [u for u in [s.get("u")] + list(s.get("e") or [])
+                        if u and u != promoted]
+                s["u"] = promoted
+                if alts:
+                    s["a"] = alts[0]
+                    s["e"] = alts[:6]
+                if re.search(r"\.m3u8(\?|#|$)", promoted, re.I):
+                    s["h"] = 1
+                promoted_count += 1
+                e[0] = hashlib.md5(promoted.encode()).hexdigest()[:12]
+            elif rewrite and rewrite != s.get("u"):
+                s["u"] = rewrite
+                rewritten += 1
+                e[0] = hashlib.md5(rewrite.encode()).hexdigest()[:12]
+        else:
+            if not e[5]:
+                e[5] = now
+            if kind == "hard":
+                e[3] += 1
+            else:
+                e[4] += 1
+            e[6] = detail
+    print(f"stream probe results {counts} in "
+          f"{time.time() - started:.0f}s; HLS/playlist URLs "
+          f"rewritten {rewritten}, alternates promoted "
+          f"{promoted_count}")
+
+    kept, dropped = [], []
+    for s in stations:
+        e = health[s["i"]]
+        hard_dead = e[3] >= 3 and e[5] and now - e[5] >= 3600
+        soft_dead = e[4] >= 8 and e[5] and now - e[5] >= 48 * 3600
+        if hard_dead or soft_dead:
+            dropped.append((s["n"], e[6], e[3], e[4]))
+            del health[s["i"]]
+        else:
+            kept.append(s)
+    if dropped:
+        print(f"broken streams auto-dropped: {len(dropped)} "
+              f"{dropped[:10]}")
+    _save_stream_health(health)
+    return kept
+
+
+# --- Compare must show 3 stations (Andrei 2027-01-02) ---
+# Compare picks 3 stations from 3 countries, then the app's
+# hide-without-logo filter can silently drop one whose raw Radio
+# Browser favicon is missing/generic, leaving 2 cards and no
+# backfill. Server-side guarantee for the likely pool: pin the
+# catalog artwork (real logo or hosted wordmark) as a logoOverride
+# for the top station per country in each Compare genre, so the
+# filter never drops a picked station for its logo. Maintained
+# automatically here; entries are tracked in _autoCompareLogoIds
+# so stale ones are pruned and manual overrides are never touched.
+COMPARE_GENRES = ("pop", "rock", "jazz", "news", "dance")
+
+
+def update_compare_logo_overrides(stations):
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "..")
+    config_path = os.path.join(root, "app-config.json")
+    try:
+        with open(config_path, encoding="utf-8") as fh:
+            config = json.load(fh)
+    except Exception as exc:
+        print(f"compare logo overrides skipped: {exc}")
+        return
+    overrides = config.get("logoOverrides")
+    if not isinstance(overrides, dict):
+        overrides = {}
+        config["logoOverrides"] = overrides
+    auto_prev = config.get("_autoCompareLogoIds")
+    auto_prev = auto_prev if isinstance(auto_prev, dict) else {}
+    wanted = {}
+    for genre in COMPARE_GENRES:
+        rows = [s for s in stations
+                if genre in (s.get("t") or []) and s.get("f")]
+        rows.sort(key=lambda s: -(s.get("k") or 0))
+        seen_cc = set()
+        for s in rows[:200]:
+            cc = (s.get("c") or "").upper()
+            if not cc or cc in seen_cc:
+                continue
+            seen_cc.add(cc)
+            wanted["rb-" + s["i"]] = s["f"]
+    changed = 0
+    for key, url in list(auto_prev.items()):
+        if key not in wanted and overrides.get(key) == url:
+            del overrides[key]
+            changed += 1
+    auto_now = {}
+    for key, url in wanted.items():
+        if key in overrides and key not in auto_prev:
+            continue  # manual override wins, never tracked/pruned
+        if overrides.get(key) != url:
+            overrides[key] = url
+            changed += 1
+        auto_now[key] = url
+    config["_autoCompareLogoIds"] = auto_now
+    if changed:
+        with open(config_path, "w", encoding="utf-8") as fh:
+            json.dump(config, fh, ensure_ascii=False, indent=1)
+            fh.write("\n")
+        print(f"compare logo overrides auto-updated: "
+              f"{len(auto_now)} pinned, {changed} changed")
+    else:
+        print(f"compare logo overrides already current: "
+              f"{len(auto_now)} pinned")
+
+
 def publish_lele_png():
     """img/lele-male.svg embeds a PNG; the app rejects SVG logos, so
     publish the embedded PNG next to it for the config override."""
@@ -809,7 +1353,8 @@ def publish_catalog_and_wordmarks():
         return
     try:
         subprocess.run(["git", "add", "catalog.json", "img/gen",
-                        "img/lele-male.png"], check=True)
+                        "img/lele-male.png", "stream-health.json",
+                        "app-config.json"], check=True)
         staged = subprocess.run(["git", "diff", "--cached", "--quiet"])
         if staged.returncode == 0:
             return
@@ -875,6 +1420,9 @@ def main():
     print(f"removed {before - len(stations)} rautemusik stations")
     stations = merge_duplicates(stations)
     stations = fix_generic_logos(stations)
+    stations = fix_shared_homepage_logos(stations)
+    stations = filter_broken_streams(stations)
+    update_compare_logo_overrides(stations)
     publish_lele_png()
     payload = {
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
